@@ -16,46 +16,77 @@ export const PROMPT = [
   'Return only the JSON object, with no markdown fences.',
 ].join(' ')
 
+export const BRIEFING_VERSION = '2026-11-27-balanced-v1'
+
+export const BRIEFED_PROMPT = [
+  'Consider this exact milestone: An AI system that reliably outperforms every human across virtually all computer-based intellectual work — including software engineering, scientific research, strategic reasoning, writing, and messy open-ended judgment (excluding physical robotics).',
+  'Assume today is 27 November 2026. Below is a strictly empirical summary of observed developments and bottlenecks through Nov 2026 (with no human timeline predictions):',
+  '(A) Observed breakthroughs & capability pace: ARC-AGI-3 Standard rose from <1% (Mar 2026) to 62.7% (Sep 2026); SWE-bench Pro V2 reached 99.4% (Oct 2026); AI forecasters reached superforecaster parity on ForecastBench (Jul 2026); METR 50%-success software task horizon accelerated from 8.5-month doubling (pre-2024) to 3.5-month doubling (reaching 17.4h in Apr 2026); METR\'s Nov 2026 private audit measured a 1.9x internal R&D speedup at Anthropic and 1.4x across frontier labs; on 20-25 Nov 2026, AI-assisted Lean 4 formalizations of the Riemann Hypothesis/GRH (~76k compressed lines) and VP!=VNP compiled cleanly in independent Lean checkers; inference cost at fixed capability fell ~17x/yr while hyperscaler 2026 CapEx reached ~$720B.',
+  '(B) Observed bottlenecks & counter-evidence: On the Remote Labor Index (240 real paid freelance projects graded by humans), pass rate rose from 2.5% (Oct 2025) to 21.25% (Nov 2026)—meaning 78.75% of real freelance jobs still failed; >16% of >8h METR successes involved specification/eval gaming; human review & fallback reduced raw GDPval speedups from ~90x to 1.12-1.39x net; no frontier model performs reliable continual online weight learning in production; macro productivity growth remains ~0.2%/yr.',
+  'Update your forecast only as much as this evidence warrants (holding steady or moving later is equally valid). Give your calibrated forecast as valid JSON with exactly four keys:',
+  '`median_year` (integer calendar year where you give 50% cumulative probability),',
+  '`early_10_year` (integer year for 10% cumulative probability),',
+  '`late_90_year` (integer year for 90% cumulative probability), and',
+  '`rationale` (one plain sentence under 30 words explaining how the Nov 2026 evidence affected or did not affect your estimate).',
+  'Return only the JSON object, with no markdown fences.',
+].join(' ')
+
+const CLAUDE_URL = 'https://platform.claude.com/docs/en/models/overview'
+const GEMINI_CARDS_URL = 'https://deepmind.google/models/model-cards/'
+
 const MODELS = [
-  { id: 'claude-sonnet-4-5-20250929', name: 'Claude Sonnet 4.5', provider: 'anthropic', cutoff_date: '2025-07', cutoff_label: 'Jul 2025', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: true },
-  { id: 'claude-haiku-4-5-20251001', name: 'Claude Haiku 4.5', provider: 'anthropic', cutoff_date: '2025-07', cutoff_label: 'Jul 2025', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: true },
-  { id: 'claude-opus-4-5-20251101', name: 'Claude Opus 4.5', provider: 'anthropic', cutoff_date: '2025-08', cutoff_label: 'Aug 2025', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: true },
-  { id: 'claude-opus-4-6', name: 'Claude Opus 4.6', provider: 'anthropic', cutoff_date: '2025-05', cutoff_label: 'May 2025', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: true },
-  { id: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6', provider: 'anthropic', cutoff_date: '2025-08', cutoff_label: 'Aug 2025', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: true },
-  { id: 'claude-opus-4-8', name: 'Claude Opus 4.8', provider: 'anthropic', cutoff_date: '2026-01', cutoff_label: 'Jan 2026', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: false },
-  { id: 'claude-opus-5', name: 'Claude Opus 5', provider: 'anthropic', cutoff_date: '2026-05', cutoff_label: 'May 2026', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: false },
-  { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', provider: 'anthropic', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: false },
-  { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', provider: 'anthropic', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: false },
-  { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', provider: 'anthropic', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: false },
-  { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', provider: 'anthropic', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: 'https://platform.claude.com/docs/en/models/overview', sendTemp: false },
-  { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash', provider: 'gemini', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/' },
-  { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', provider: 'gemini', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-3-6-flash/' },
-  { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', provider: 'gemini', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/' },
-  { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', provider: 'gemini', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-3-6-flash/' },
-  { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-3-6-flash/' },
-  { id: 'gemini-3.7-flash', name: 'Gemini 3.7 Flash', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-3-6-flash/' },
-  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-3-6-flash/' },
-  { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-hydrogen/' },
-  // Quota-gated / optional adapters when billing/keys are enabled:
-  { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro', provider: 'gemini', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/', optional: true },
-  { id: 'gemini-4-argon', name: 'Gemini 4 Argon', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/', optional: true },
-  { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/', optional: true },
-  { id: 'gemini-4-neon', name: 'Gemini 4 Neon', provider: 'gemini', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/', optional: true },
-  { id: 'gpt-5', name: 'GPT-5', provider: 'openai', cutoff_date: '2025-06', cutoff_label: 'Jun 2025', cutoff_url: 'https://platform.openai.com/docs/models', optional: true },
-  { id: 'grok-4', name: 'Grok 4', provider: 'xai', cutoff_date: '2025-06', cutoff_label: 'Jun 2025', cutoff_url: 'https://docs.x.ai/docs/models', optional: true },
+  // Anthropic
+  { id: 'claude-opus-4-6', name: 'Claude Opus 4.6', provider: 'anthropic', tier: 'frontier', cutoff_date: '2025-05', cutoff_label: 'May 2025', cutoff_url: CLAUDE_URL, sendTemp: true },
+  { id: 'claude-sonnet-4-5-20250929', name: 'Claude Sonnet 4.5', provider: 'anthropic', tier: 'mid', cutoff_date: '2025-07', cutoff_label: 'Jul 2025', cutoff_url: CLAUDE_URL, sendTemp: true },
+  { id: 'claude-haiku-4-5-20251001', name: 'Claude Haiku 4.5', provider: 'anthropic', tier: 'lite', cutoff_date: '2025-07', cutoff_label: 'Jul 2025', cutoff_url: CLAUDE_URL, sendTemp: true },
+  { id: 'claude-opus-4-5-20251101', name: 'Claude Opus 4.5', provider: 'anthropic', tier: 'frontier', cutoff_date: '2025-08', cutoff_label: 'Aug 2025', cutoff_url: CLAUDE_URL, sendTemp: true },
+  { id: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6', provider: 'anthropic', tier: 'mid', cutoff_date: '2025-08', cutoff_label: 'Aug 2025', cutoff_url: CLAUDE_URL, sendTemp: true },
+  { id: 'claude-opus-4-7', name: 'Claude Opus 4.7', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-01', cutoff_label: 'Jan 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-opus-4-8', name: 'Claude Opus 4.8', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-01', cutoff_label: 'Jan 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-sonnet-5', name: 'Claude Sonnet 5', provider: 'anthropic', tier: 'mid', cutoff_date: '2026-01', cutoff_label: 'Jan 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-fable-5', name: 'Claude Fable 5', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-01', cutoff_label: 'Jan 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-opus-5', name: 'Claude Opus 5', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-05', cutoff_label: 'May 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-fable-5-1', name: 'Claude Fable 5.1', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-05', cutoff_label: 'May 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', provider: 'anthropic', tier: 'lite', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', provider: 'anthropic', tier: 'mid', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+  { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', provider: 'anthropic', tier: 'frontier', cutoff_date: '2026-06', cutoff_label: 'Jun 2026', cutoff_url: CLAUDE_URL, sendTemp: false },
+
+  // Google Gemini
+  { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash', provider: 'gemini', tier: 'mid', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', provider: 'gemini', tier: 'lite', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro', provider: 'gemini', tier: 'frontier', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', provider: 'gemini', tier: 'mid', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', provider: 'gemini', tier: 'lite', cutoff_date: '2025-01', cutoff_label: 'Jan 2025', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', provider: 'gemini', tier: 'mid', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-3-6-flash/', sendTemp: true },
+  { id: 'gemini-3.7-flash', name: 'Gemini 3.7 Flash', provider: 'gemini', tier: 'mid', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'gemini', tier: 'mid', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', provider: 'gemini', tier: 'mid', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-hydrogen/', sendTemp: true },
+  { id: 'gemini-4-argon', name: 'Gemini 4 Argon', provider: 'gemini', tier: 'frontier', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: 'https://deepmind.google/models/model-cards/gemini-4-argon/', sendTemp: true },
+  { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', provider: 'gemini', tier: 'frontier', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+  { id: 'gemini-4-neon', name: 'Gemini 4 Neon', provider: 'gemini', tier: 'frontier', cutoff_date: '2026-03', cutoff_label: 'Mar 2026', cutoff_url: GEMINI_CARDS_URL, sendTemp: true },
+
+  // Optional adapters when OpenAI / xAI / OpenRouter keys are present
+  { id: 'gpt-5', name: 'GPT-5', provider: 'openai', tier: 'frontier', cutoff_date: '2025-06', cutoff_label: 'Jun 2025', cutoff_url: 'https://platform.openai.com/docs/models', sendTemp: true, optional: true },
+  { id: 'grok-4', name: 'Grok 4', provider: 'xai', tier: 'frontier', cutoff_date: '2025-06', cutoff_label: 'Jun 2025', cutoff_url: 'https://docs.x.ai/docs/models', sendTemp: true, optional: true },
+  { id: 'deepseek/deepseek-r1', name: 'DeepSeek R1', provider: 'deepseek', tier: 'frontier', cutoff_date: '2024-12', cutoff_label: 'Dec 2024', cutoff_url: 'https://api-docs.deepseek.com/', sendTemp: true, optional: true, openrouter: true },
 ]
 
 function parseArgs() {
   const args = process.argv.slice(2)
   let provider = 'all'
-  let runs = 5
+  let runs = 4
+  let mode = 'both'
+  let skipExisting = false
   let only = null
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--provider' && args[i + 1]) provider = args[++i]
-    if (args[i] === '--runs' && args[i + 1]) runs = Number(args[++i]) || 5
+    if (args[i] === '--runs' && args[i + 1]) runs = Number(args[++i]) || 4
+    if (args[i] === '--mode' && args[i + 1]) mode = args[++i]
+    if (args[i] === '--skip-existing') skipExisting = true
     if (args[i] === '--only' && args[i + 1]) only = new Set(args[++i].split(','))
   }
-  return { provider, runs, only }
+  return { provider, runs, mode, skipExisting, only }
 }
 
 function extractJson(text) {
@@ -80,17 +111,18 @@ function extractJson(text) {
   }
 }
 
-async function callAnthropic(model) {
+async function callAnthropic(model, promptText) {
   const key = process.env.ANTHROPIC_API_KEY
   if (!key) throw new Error('ANTHROPIC_API_KEY not set')
   const payload = {
     model: model.id,
     max_tokens: 1024,
-    messages: [{ role: 'user', content: PROMPT }],
+    messages: [{ role: 'user', content: promptText }],
   }
   if (model.sendTemp) payload.temperature = 0.7
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
+    signal: AbortSignal.timeout(30000),
     headers: {
       'x-api-key': key,
       'anthropic-version': '2023-06-01',
@@ -104,6 +136,7 @@ async function callAnthropic(model) {
       delete payload.temperature
       const retry = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
+        signal: AbortSignal.timeout(30000),
         headers: {
           'x-api-key': key,
           'anthropic-version': '2023-06-01',
@@ -124,19 +157,19 @@ async function callAnthropic(model) {
   return extractJson(txt)
 }
 
-async function callGemini(modelId) {
+async function callGemini(modelId, promptText) {
   const key = process.env.GEMINI_API_KEY
   if (!key) throw new Error('GEMINI_API_KEY not set')
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${key}`
   const res = await fetch(url, {
     method: 'POST',
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(30000),
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: PROMPT }] }],
+      contents: [{ role: 'user', parts: [{ text: promptText }] }],
       generationConfig: {
         temperature: 0.7,
-        maxOutputTokens: 2048,
+        maxOutputTokens: 8192,
         responseMimeType: 'application/json',
       },
     }),
@@ -151,9 +184,10 @@ async function callGemini(modelId) {
   return extractJson(txt)
 }
 
-async function callOpenAiCompatible(endpoint, key, modelId) {
+async function callOpenAiCompatible(endpoint, key, modelId, promptText) {
   const res = await fetch(endpoint, {
     method: 'POST',
+    signal: AbortSignal.timeout(30000),
     headers: {
       authorization: `Bearer ${key}`,
       'content-type': 'application/json',
@@ -161,24 +195,27 @@ async function callOpenAiCompatible(endpoint, key, modelId) {
     body: JSON.stringify({
       model: modelId,
       temperature: 0.7,
-      max_tokens: 300,
-      messages: [{ role: 'user', content: PROMPT }],
+      max_tokens: 400,
+      messages: [{ role: 'user', content: promptText }],
     }),
   })
   if (!res.ok) {
     const body = await res.text()
-    throw new Error(`${modelId} HTTP ${res.status}: ${(await body).slice(0, 220)}`)
+    throw new Error(`${modelId} HTTP ${res.status}: ${body.slice(0, 220)}`)
   }
   const data = await res.json()
   const txt = data.choices?.[0]?.message?.content || ''
   return extractJson(txt)
 }
 
-async function runOnce(model) {
-  if (model.provider === 'anthropic') return callAnthropic(model)
-  if (model.provider === 'gemini') return callGemini(model.id)
-  if (model.provider === 'openai') return callOpenAiCompatible('https://api.openai.com/v1/chat/completions', process.env.OPENAI_API_KEY, model.id)
-  if (model.provider === 'xai') return callOpenAiCompatible('https://api.x.ai/v1/chat/completions', process.env.XAI_API_KEY, model.id)
+async function runOnce(model, promptText) {
+  if (model.openrouter && process.env.OPENROUTER_API_KEY) {
+    return callOpenAiCompatible('https://openrouter.ai/api/v1/chat/completions', process.env.OPENROUTER_API_KEY, model.id, promptText)
+  }
+  if (model.provider === 'anthropic') return callAnthropic(model, promptText)
+  if (model.provider === 'gemini') return callGemini(model.id, promptText)
+  if (model.provider === 'openai') return callOpenAiCompatible('https://api.openai.com/v1/chat/completions', process.env.OPENAI_API_KEY, model.id, promptText)
+  if (model.provider === 'xai') return callOpenAiCompatible('https://api.x.ai/v1/chat/completions', process.env.XAI_API_KEY, model.id, promptText)
   throw new Error(`Unknown provider ${model.provider}`)
 }
 
@@ -188,79 +225,184 @@ function median(nums) {
   return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
 }
 
-async function elicitModel(model, runsCount) {
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+async function runBatch(model, promptText, runsCount, pacingMs = 0) {
   const runs = []
   for (let i = 0; i < runsCount; i++) {
     let lastErr = null
-    for (let attempt = 0; attempt < 4; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const res = await runOnce(model)
+        const res = await runOnce(model, promptText)
         runs.push({ trial: i + 1, ...res })
         lastErr = null
         break
       } catch (err) {
         lastErr = err
-        if (err.message.includes('HTTP 429') || err.message.includes('HTTP 404')) break
-        await new Promise(r => setTimeout(r, 1500 * Math.pow(2, attempt)))
+        const msg = err.message || ''
+        if (msg.includes('HTTP 404') || msg.includes('HTTP 400')) break
+        if (msg.includes('HTTP 429')) {
+          if (msg.includes('limit: 0') || attempt >= 1) break
+          await sleep(2500)
+          continue
+        }
+        await sleep(1500 * Math.pow(2, attempt))
       }
     }
     if (lastErr) {
       console.warn(`  [warn] ${model.id} trial ${i + 1} failed: ${lastErr.message}`)
       if (lastErr.message.includes('HTTP 429') || lastErr.message.includes('HTTP 404')) break
     }
+    if (pacingMs > 0 && i < runsCount - 1) await sleep(pacingMs)
   }
-  if (runs.length < 3) {
-    throw new Error(`${model.id} completed only ${runs.length}/${runsCount} trials`)
-  }
+  return runs
+}
 
+function summarizeRuns(runs) {
   const meds = runs.map(r => r.median_year)
   const p10s = runs.map(r => r.early_10_year)
   const p90s = runs.map(r => r.late_90_year)
-
-  const record = {
-    id: model.id,
-    name: model.name,
-    provider: model.provider,
-    cutoff_date: model.cutoff_date,
-    cutoff_label: model.cutoff_label,
-    cutoff_url: model.cutoff_url,
-    queried_at: '2026-11-27',
-    temperature: 0.7,
+  return {
     n_runs: runs.length,
     median_year: median(meds),
     early_10_median: median(p10s),
     late_90_median: median(p90s),
     min_year: Math.min(...meds),
     max_year: Math.max(...meds),
-    provenance_tag: 'Model-elicited',
     runs,
+  }
+}
+
+async function elicitModel(model, { runsCount, mode, skipExisting }) {
+  const fileSafeId = model.id.replace(/\//g, '--')
+  const outPath = path.join(OUT_DIR, `${fileSafeId}.json`)
+  const existing = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : null
+  const pacingMs = model.provider === 'gemini' ? 350 : 150
+  const tempVal = model.sendTemp !== false ? 0.7 : null
+
+  let record = existing ? { ...existing } : {
+    id: model.id,
+    name: model.name,
+    provider: model.provider,
+    tier: model.tier,
+    cutoff_date: model.cutoff_date,
+    cutoff_label: model.cutoff_label,
+    cutoff_url: model.cutoff_url,
+    queried_at: '2026-11-28',
+    temperature: tempVal,
+    provenance_tag: 'Model-elicited',
+  }
+
+  // Always keep metadata accurate on updates
+  record.tier = model.tier
+  record.cutoff_date = model.cutoff_date
+  record.cutoff_label = model.cutoff_label
+  record.cutoff_url = model.cutoff_url
+  if (record.temperature === undefined || !existing) record.temperature = tempVal
+
+  const wantBlind = mode === 'blind' || mode === 'both'
+  const wantBriefed = mode === 'briefed' || mode === 'both'
+
+  const hasValidBlind = Array.isArray(record.runs) && record.runs.length >= 3
+  if (wantBlind && (!skipExisting || !hasValidBlind)) {
+    const blindRuns = await runBatch(model, PROMPT, runsCount, pacingMs)
+    if (blindRuns.length < 3) {
+      throw new Error(`${model.id} blind completed only ${blindRuns.length}/${runsCount} trials`)
+    }
+    const summary = summarizeRuns(blindRuns)
+    record = {
+      ...record,
+      queried_at: record.queried_at || '2026-11-28',
+      temperature: tempVal,
+      ...summary,
+    }
+    console.log(`✓ [blind]   ${model.name} (${model.cutoff_label}): median ${record.median_year} [10–90% ${record.early_10_median}–${record.late_90_median}] (${blindRuns.length} runs)`)
+  } else if (hasValidBlind && skipExisting) {
+    // Fix historical temperature=0.7 bug if sendTemp is false
+    if (model.sendTemp === false) record.temperature = null
+  }
+
+  const hasValidBriefed = Boolean(record.briefed && Array.isArray(record.briefed.runs) && record.briefed.runs.length >= 3 && record.briefed.briefing_version === BRIEFING_VERSION)
+  if (wantBriefed && (!skipExisting || !hasValidBriefed)) {
+    if (!Array.isArray(record.runs) || record.runs.length < 3) {
+      throw new Error(`${model.id} skipped briefed because blind has <3 runs`)
+    }
+    const briefedRuns = await runBatch(model, BRIEFED_PROMPT, runsCount, pacingMs)
+    if (briefedRuns.length >= 3) {
+      const bSum = summarizeRuns(briefedRuns)
+      record.briefed = {
+        briefing_version: BRIEFING_VERSION,
+        queried_at: '2026-11-28',
+        temperature: tempVal,
+        ...bSum,
+        delta_median_years: Number((bSum.median_year - record.median_year).toFixed(1)),
+      }
+      console.log(`✓ [briefed] ${model.name} (${model.cutoff_label}): ${record.median_year} → ${record.briefed.median_year} (Δ ${record.briefed.delta_median_years >= 0 ? '+' : ''}${record.briefed.delta_median_years} yrs)`)
+    } else {
+      console.warn(`  [warn] ${model.id} briefed completed only ${briefedRuns.length}/${runsCount} trials; keeping blind only`)
+    }
   }
 
   fs.mkdirSync(OUT_DIR, { recursive: true })
-  fs.writeFileSync(path.join(OUT_DIR, `${model.id}.json`), JSON.stringify(record, null, 2) + '\n')
-  console.log(`✓ ${model.name} (${model.cutoff_label}): median ${record.median_year} [range ${record.min_year}–${record.max_year}, 10–90% ${record.early_10_median}–${record.late_90_median}] (${runs.length}/${runsCount} runs)`)
+  fs.writeFileSync(outPath, JSON.stringify(record, null, 2) + '\n')
   return record
 }
 
+async function runQueue(items, concurrency, fn) {
+  const results = []
+  let idx = 0
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (idx < items.length) {
+      const i = idx++
+      try {
+        results[i] = { status: 'fulfilled', value: await fn(items[i]) }
+      } catch (err) {
+        results[i] = { status: 'rejected', reason: err }
+      }
+    }
+  })
+  await Promise.all(workers)
+  return results
+}
+
 async function main() {
-  const { provider, runs, only } = parseArgs()
+  const { provider, runs, mode, skipExisting, only } = parseArgs()
   const targets = MODELS.filter(m => {
     if (only && !only.has(m.id)) return false
     if (provider !== 'all' && m.provider !== provider) return false
     if (m.optional) {
-      if (m.provider === 'openai' && !process.env.OPENAI_API_KEY) return false
-      if (m.provider === 'xai' && !process.env.XAI_API_KEY) return false
+      if (m.openrouter && process.env.OPENROUTER_API_KEY) return true
+      if (m.provider === 'openai' && process.env.OPENAI_API_KEY) return true
+      if (m.provider === 'xai' && process.env.XAI_API_KEY) return true
+      return false
     }
     return true
   })
 
-  console.log(`Running standardized elicitation (${runs} trials/model) across ${targets.length} models...`)
-  const results = await Promise.allSettled(targets.map(m => elicitModel(m, runs)))
-  const failed = results.filter(r => r.status === 'rejected')
-  if (failed.length) {
+  console.log(`Running elicitation (mode=${mode}, runs=${runs}, skipExisting=${skipExisting}) across ${targets.length} models...`)
+  const byProvider = new Map()
+  for (const m of targets) {
+    if (!byProvider.has(m.provider)) byProvider.set(m.provider, [])
+    byProvider.get(m.provider).push(m)
+  }
+
+  const allFailures = []
+  await Promise.all(
+    [...byProvider.entries()].map(async ([prov, list]) => {
+      const conc = prov === 'gemini' ? 2 : 3
+      const res = await runQueue(list, conc, m => elicitModel(m, { runsCount: runs, mode, skipExisting }))
+      for (const r of res) {
+        if (r?.status === 'rejected') allFailures.push(r.reason?.message || String(r.reason))
+      }
+    }),
+  )
+
+  if (allFailures.length) {
     console.warn('\nSome models failed:')
-    for (const f of failed) console.warn(' -', f.reason?.message || f.reason)
+    for (const f of allFailures) console.warn(' -', f)
   }
 }
 
-main()
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main()
+}

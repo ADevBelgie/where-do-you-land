@@ -4,7 +4,7 @@
   "provider": "gemini",
   "cutoff_date": "2025-01",
   "cutoff_label": "Jan 2025",
-  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+  "cutoff_url": "https://deepmind.google/models/model-cards/",
   "queried_at": "2026-11-27",
   "temperature": 0.7,
   "n_runs": 5,
@@ -50,5 +50,48 @@
       "late_90_year": 2055,
       "rationale": "Rapid scaling and algorithmic breakthroughs in reasoning suggest near-term achievement, though complex judgment and autonomous scientific discovery present significant remaining technical hurdles."
     }
-  ]
+  ],
+  "tier": "mid",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2029,
+    "early_10_median": 2027,
+    "late_90_median": 2034.5,
+    "min_year": 2028,
+    "max_year": 2029,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2035,
+        "rationale": "Breakthroughs in formal reasoning and software suggest rapid progress, but low reliability on messy real-world tasks and the absence of continual learning delay full displacement."
+      },
+      {
+        "trial": 2,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2034,
+        "rationale": "Extraordinary reasoning breakthroughs and R&D acceleration suggest a 2029 median, while low real-world labor success and reliability bottlenecks prevent an even earlier arrival date."
+      },
+      {
+        "trial": 3,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2035,
+        "rationale": "Extraordinary progress in formal reasoning and R&D acceleration suggests a fast trajectory, but the high failure rate in messy freelance projects necessitates more time for mastering open-ended judgment."
+      },
+      {
+        "trial": 4,
+        "median_year": 2028,
+        "early_10_year": 2027,
+        "late_90_year": 2033,
+        "rationale": "Reasoning breakthroughs and R&D acceleration suggest rapid progress, but the 78% failure rate in complex freelance work indicates that messy, open-ended judgment remains a significant hurdle."
+      }
+    ],
+    "delta_median_years": -3
+  }
 }

@@ -6,7 +6,7 @@
   "cutoff_label": "May 2026",
   "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
   "queried_at": "2026-11-27",
-  "temperature": 0.7,
+  "temperature": null,
   "n_runs": 5,
   "median_year": 2043,
   "early_10_median": 2032,
@@ -50,5 +50,48 @@
       "late_90_year": 2085,
       "rationale": "Rapid scaling and agentic progress suggest decades, but reliable long-horizon judgment and full human-surpassing breadth likely face stubborn bottlenecks."
     }
-  ]
+  ],
+  "tier": "frontier",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2033,
+    "early_10_median": 2029,
+    "late_90_median": 2050,
+    "min_year": 2033,
+    "max_year": 2034,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2033,
+        "early_10_year": 2029,
+        "late_90_year": 2052,
+        "rationale": "Benchmark and R&D-speedup gains pull my median earlier, but 79% Remote Labor Index failures, spec-gaming, no continual learning, and flat productivity keep wide late tails."
+      },
+      {
+        "trial": 2,
+        "median_year": 2033,
+        "early_10_year": 2029,
+        "late_90_year": 2049,
+        "rationale": "Benchmark saturation and R&D speedups pull earlier, but 79% freelance-task failure, eval gaming, review overhead, and no continual learning keep the median in the early 2030s."
+      },
+      {
+        "trial": 3,
+        "median_year": 2034,
+        "early_10_year": 2030,
+        "late_90_year": 2051,
+        "rationale": "Benchmark and R&D-speedup gains pull my median slightly earlier, but the 79% Remote Labor Index failure rate, eval gaming, and absent continual learning keep the tail long."
+      },
+      {
+        "trial": 4,
+        "median_year": 2033,
+        "early_10_year": 2029,
+        "late_90_year": 2049,
+        "rationale": "Benchmark and R&D-speedup gains pulled my median slightly earlier, but 79% real-freelance failure, eval gaming, and no continual learning keep the long tail wide."
+      }
+    ],
+    "delta_median_years": -10
+  }
 }

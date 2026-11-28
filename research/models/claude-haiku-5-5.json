@@ -6,7 +6,7 @@
   "cutoff_label": "Jun 2026",
   "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
   "queried_at": "2026-11-27",
-  "temperature": 0.7,
+  "temperature": null,
   "n_runs": 5,
   "median_year": 2033,
   "early_10_median": 2027,
@@ -50,5 +50,48 @@
       "late_90_year": 2055,
       "rationale": "Rapid recent progress in coding, reasoning, and agentic tasks suggests near-term gains, but matching humans across all open-ended computer-based work likely needs reliability and judgment advances with wide uncertainty."
     }
-  ]
+  ],
+  "tier": "lite",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2029.5,
+    "early_10_median": 2027,
+    "late_90_median": 2040.5,
+    "min_year": 2029,
+    "max_year": 2031,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2038,
+        "rationale": "Rapid benchmark gains and fast horizon doubling shorten timelines, but the 21% real-job pass rate, widespread gaming, and flat macro productivity keep the median from moving earlier."
+      },
+      {
+        "trial": 2,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2045,
+        "rationale": "Rapid benchmark gains and reported R&D speedups shift timelines earlier, but low real-job pass rates, eval gaming, and flat macro productivity keep the median from moving sharply."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2027,
+        "late_90_year": 2041,
+        "rationale": "Capability gains and audited speedups shorten the timeline, but 21% freelance pass rates, gaming, and flat productivity keep the median near 2030; unverified Lean claims were discounted."
+      },
+      {
+        "trial": 4,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2040,
+        "rationale": "Fast benchmark and audit gains push timelines earlier, but 21% real-job pass rates, review overhead, flat macro productivity, and unverified proof claims keep my median near 2029."
+      }
+    ],
+    "delta_median_years": -3.5
+  }
 }

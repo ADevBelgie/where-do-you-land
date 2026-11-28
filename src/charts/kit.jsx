@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
 export const SSR_WIDE = 960
 export const SSR_NARROW = 640
@@ -89,9 +89,17 @@ export function LegendItem({ color, label, shape = 'dot', dashed = false, hollow
           <circle cx="9" cy="6" r="4.5" fill={hollow ? 'var(--paper)' : color} stroke={color} strokeWidth={hollow ? 1.8 : 0} />
         )}
         {shape === 'diamond' && (
-          <path d="M9 1 L14 6 L9 11 L4 6 Z" fill={color} />
+          <path d="M9 1 L14 6 L9 11 L4 6 Z" fill={hollow ? 'var(--paper)' : color} stroke={hollow ? color : undefined} strokeWidth={hollow ? 1.6 : 0} />
         )}
-        {shape === 'square' && <rect x="3" y="1" width="12" height="10" rx="2" fill={color} />}
+        {shape === 'square' && (
+          <rect x="4" y="1.5" width="10" height="9" rx="1.5" fill={hollow ? 'var(--paper)' : color} stroke={hollow ? color : undefined} strokeWidth={hollow ? 1.6 : 0} />
+        )}
+        {shape === 'arrow' && (
+          <g>
+            <line x1="2" x2="14" y1="6" y2="6" stroke={color} strokeWidth="2" />
+            <path d="M11 2.5 L15.5 6 L11 9.5" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        )}
       </svg>
       {label}
     </span>
@@ -99,23 +107,45 @@ export function LegendItem({ color, label, shape = 'dot', dashed = false, hollow
 }
 
 export function Tooltip({ x, y, width, children, pinned = false, onClose, focusClose = false, label, closeLabel = 'Close details', className }) {
+  const tipRef = useRef(null)
   const closeRef = useRef(null)
+  const [topPx, setTopPx] = useState(Math.max(0, (y ?? 0) - 10))
+
   useEffect(() => {
     if (pinned && focusClose) closeRef.current?.focus()
   }, [pinned, focusClose])
+
+  useLayoutEffect(() => {
+    if (x == null || y == null) return
+    const el = tipRef.current
+    const parent = el?.offsetParent
+    if (!el || !parent) {
+      setTopPx(Math.max(0, y - 10))
+      return
+    }
+    const tipH = el.offsetHeight || 160
+    const parentH = parent.clientHeight || 400
+    let nextTop = y - 10
+    if (nextTop + tipH > parentH + 8) {
+      nextTop = Math.max(0, y - tipH - 12)
+    }
+    setTopPx(Math.max(0, nextTop))
+  }, [x, y, children])
+
   if (x == null) return null
-  const maxW = Math.min(310, width - 8)
-  const flip = x > width * 0.56
+  const maxW = Math.min(320, width - 8)
+  const flip = x > width * 0.54
   const left = flip ? undefined : Math.max(0, Math.min(x + 12, width - maxW))
   const right = flip ? Math.max(0, Math.min(width - x + 12, width - maxW)) : undefined
   const closable = pinned && onClose
   const cls = ['chart-tooltip', pinned && 'chart-tooltip--pinned', closable && 'chart-tooltip--closable', className].filter(Boolean).join(' ')
   return (
     <div
+      ref={tipRef}
       className={cls}
       role={pinned ? (label ? 'dialog' : 'group') : 'status'}
       aria-label={pinned ? label : undefined}
-      style={{ left, right, top: Math.max(0, y - 10), maxWidth: maxW }}
+      style={{ left, right, top: topPx, maxWidth: maxW }}
     >
       {closable && (
         <button ref={closeRef} type="button" className="chart-tooltip__close" aria-label={closeLabel} onClick={onClose}>

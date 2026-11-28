@@ -4,7 +4,7 @@
   "provider": "gemini",
   "cutoff_date": "2025-01",
   "cutoff_label": "Jan 2025",
-  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+  "cutoff_url": "https://deepmind.google/models/model-cards/",
   "queried_at": "2026-11-27",
   "temperature": 0.7,
   "n_runs": 4,
@@ -43,5 +43,48 @@
       "late_90_year": 2055,
       "rationale": "Rapid compute scaling and model improvements accelerate progress, but complex reasoning, long-horizon planning, and messy open-ended judgment present significant algorithmic challenges."
     }
-  ]
+  ],
+  "tier": "mid",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2027,
+    "late_90_median": 2037,
+    "min_year": 2029,
+    "max_year": 2031,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2027,
+        "late_90_year": 2038,
+        "rationale": "Rapid benchmark and formal reasoning progress pulls early potential forward, but severe real-world execution bottlenecks and lack of online learning keep the median around 2030."
+      },
+      {
+        "trial": 2,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2038,
+        "rationale": "Rapid progress in formal math and short-horizon agentic tasks pulls early timelines forward, but high real-world job failure rates and missing online learning anchor the median around 2031."
+      },
+      {
+        "trial": 3,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2035,
+        "rationale": "Strong benchmark gains and R&D acceleration pull forward early timelines, but persistent remote-labor bottlenecks and lack of online learning keep the median near 2029."
+      },
+      {
+        "trial": 4,
+        "median_year": 2030,
+        "early_10_year": 2027,
+        "late_90_year": 2036,
+        "rationale": "Rapid R&D speedups and benchmark gains pull forward timelines, but high failure rates on real-world work and missing online learning anchor the median around 2030."
+      }
+    ],
+    "delta_median_years": -5
+  }
 }

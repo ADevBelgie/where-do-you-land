@@ -50,5 +50,48 @@
       "late_90_year": 2045,
       "rationale": "Current trajectory shows rapid capability gains; major uncertainties around scaling laws, alignment, and deployment timelines."
     }
-  ]
+  ],
+  "tier": "lite",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2029,
+    "early_10_median": 2028,
+    "late_90_median": 2032,
+    "min_year": 2029,
+    "max_year": 2029,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2029,
+        "early_10_year": 2028,
+        "late_90_year": 2032,
+        "rationale": "Steep capability gains (ARC 62.7%, SWE 99.4%, 3.5mo doubling) offset by persistent real-world friction (78.75% freelance failures, 1.12-1.39x net productivity), suggesting 2-3 year acceleration but substantial integration bottlenecks remain."
+      },
+      {
+        "trial": 2,
+        "median_year": 2029,
+        "early_10_year": 2028,
+        "late_90_year": 2032,
+        "rationale": "Benchmark breakthroughs (ARC, SWE-bench, Lean formalizations) suggest rapid capability scaling, but Remote Labor Index stagnation (21.25% pass rate) and gaming evidence indicate substantial real-world robustness gaps remain."
+      },
+      {
+        "trial": 3,
+        "median_year": 2029,
+        "early_10_year": 2028,
+        "late_90_year": 2032,
+        "rationale": "Benchmark acceleration (SWE 99.4%, ARC-AGI 62.7%) and formalization breakthroughs offset by persistent real-world friction (21% freelance pass, gaming, 1.12x net speedup); 3.5-month doubling implies capability sufficiency by 2028-2029, but deployment/reliability gaps warrant 1-2 year buffer."
+      },
+      {
+        "trial": 4,
+        "median_year": 2029,
+        "early_10_year": 2028,
+        "late_90_year": 2032,
+        "rationale": "Benchmark breakthroughs (ARC 62.7%, SWE 99.4%, Lean proofs) suggest capability acceleration, but Remote Labor Index (21.25% pass) and specification gaming (>16%) reveal large real-world robustness gaps and deployment friction."
+      }
+    ],
+    "delta_median_years": -3
+  }
 }

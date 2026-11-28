@@ -1,0 +1,90 @@
+{
+  "id": "gemini-3.6-flash",
+  "name": "Gemini 3.6 Flash",
+  "provider": "gemini",
+  "tier": "mid",
+  "cutoff_date": "2026-03",
+  "cutoff_label": "Mar 2026",
+  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+  "queried_at": "2026-11-28",
+  "temperature": 0.7,
+  "provenance_tag": "Model-elicited",
+  "n_runs": 4,
+  "median_year": 2035,
+  "early_10_median": 2028,
+  "late_90_median": 2052.5,
+  "min_year": 2035,
+  "max_year": 2035,
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2050,
+      "rationale": "Rapid scaling of foundation models and reasoning architectures suggests mid-2030s arrival, though unsolved bottlenecks in novel research and open-ended judgment could delay full outperformance."
+    },
+    {
+      "trial": 2,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2050,
+      "rationale": "Rapid compute scaling enables early breakthroughs, but mastering novel scientific discovery and long-horizon autonomous judgment could face significant bottlenecks."
+    },
+    {
+      "trial": 3,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid algorithmic progress and scaling hardware drive rapid advances, but mastering nuanced human judgment and complex scientific breakthroughs creates a long tail of difficulty."
+    },
+    {
+      "trial": 4,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid algorithmic progress and hardware scaling enable early breakthroughs, though data quality constraints and complex reasoning challenges could delay full human-level generalization."
+    }
+  ],
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2030.5,
+    "early_10_median": 2028,
+    "late_90_median": 2038,
+    "min_year": 2029,
+    "max_year": 2031,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2036,
+        "rationale": "Rapid algorithmic breakthroughs push the 10th percentile early, while high failure rates on real-world freelance tasks and missing online learning anchor the median around 2030."
+      },
+      {
+        "trial": 2,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2034,
+        "rationale": "While formal reasoning and coding benchmarks surged by late 2026, persistent high failure rates on real-world messy freelance work keep full automation anchored around 2029."
+      },
+      {
+        "trial": 3,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2040,
+        "rationale": "Rapid task-horizon expansion and proof breakthroughs push early probabilities closer, but high real-world failure rates and lack of continual learning keep the median around 2031."
+      },
+      {
+        "trial": 4,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2040,
+        "rationale": "Rapid synthetic benchmark progress accelerates near-term probabilities, but severe real-world job failure rates and missing continual learning bottleneck full human-outperformance until the early 2030s."
+      }
+    ],
+    "delta_median_years": -4.5
+  }
+}

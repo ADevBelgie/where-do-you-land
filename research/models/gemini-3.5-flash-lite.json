@@ -4,7 +4,7 @@
   "provider": "gemini",
   "cutoff_date": "2025-01",
   "cutoff_label": "Jan 2025",
-  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+  "cutoff_url": "https://deepmind.google/models/model-cards/",
   "queried_at": "2026-11-27",
   "temperature": 0.7,
   "n_runs": 5,
@@ -50,5 +50,48 @@
       "late_90_year": 2070,
       "rationale": "Rapid algorithmic progress and hardware scaling suggest generalized AI proficiency in intellectual tasks within the coming decades, though open-ended judgment remains challenging."
     }
-  ]
+  ],
+  "tier": "lite",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2028,
+    "late_90_median": 2036.5,
+    "min_year": 2030,
+    "max_year": 2031,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2037,
+        "rationale": "Rapid formal math and algorithmic scaling advanced timelines, but high freelance failure rates and severe evaluation gaming anchor a more measured multi-year horizon."
+      },
+      {
+        "trial": 2,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2036,
+        "rationale": "Rapid formal mathematics and automated R&D speedups are tempered by high freelance failure rates, eval gaming, and sluggish macroeconomic productivity growth."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2035,
+        "rationale": "Rapid technical benchmarks and R&D speedups are tempered by persistent freelance task failures, spec gaming, and slow macro productivity integration."
+      },
+      {
+        "trial": 4,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2038,
+        "rationale": "Rapid algorithmic and R&D acceleration balances against persistent real-world freelance failure rates and human oversight bottlenecks, moderately shifting timelines closer."
+      }
+    ],
+    "delta_median_years": -15
+  }
 }

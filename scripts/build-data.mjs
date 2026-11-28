@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
+import { BRIEFED_PROMPT, BRIEFING_VERSION, PROMPT as BLIND_PROMPT } from './elicit-models.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -126,6 +127,11 @@ for (const file of modelFiles) {
   if (!isValidUrl(m.cutoff_url)) {
     errors.push(`${relPath}: invalid cutoff_url "${m.cutoff_url}"`)
   }
+  if (m.briefed) {
+    if (typeof m.briefed.median_year !== 'number' || !Array.isArray(m.briefed.runs) || m.briefed.runs.length < 3) {
+      errors.push(`${relPath}: invalid briefed block (expected numeric median_year and >= 3 runs)`)
+    }
+  }
   models.push({
     ...m,
     file_path: relPath,
@@ -144,6 +150,9 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
+const briefedModelsCount = models.filter(m => Boolean(m.briefed)).length
+const providers = [...new Set(models.map(m => m.provider))]
+
 if (!checkOnly) {
   const outDir = path.join(ROOT, 'src/data')
   const pubDataDir = path.join(ROOT, 'public/data')
@@ -157,10 +166,15 @@ if (!checkOnly) {
   const payload = {
     metadata: {
       title: 'Where Do You Land?',
-      as_of: '2026-11-27',
+      as_of: '2026-11-28',
       people_count: people.length,
       models_count: models.length,
+      briefed_models_count: briefedModelsCount,
+      providers,
       historical_shift_count: people.filter(p => Boolean(p.pre2020)).length,
+      blind_prompt: BLIND_PROMPT,
+      briefed_prompt: BRIEFED_PROMPT,
+      briefing_version: BRIEFING_VERSION,
     },
     people,
     models,
@@ -170,7 +184,7 @@ if (!checkOnly) {
   fs.writeFileSync(path.join(outDir, 'site-data.json'), JSON.stringify(payload, null, 2) + '\n')
   fs.writeFileSync(path.join(pubDataDir, 'people.json'), JSON.stringify(people, null, 2) + '\n')
   fs.writeFileSync(path.join(pubDataDir, 'models.json'), JSON.stringify(models, null, 2) + '\n')
-  console.log(`Built src/data/site-data.json (${people.length} people/markets, ${models.length} standardized models)`)
+  console.log(`Built src/data/site-data.json (${people.length} people/markets, ${models.length} models, ${briefedModelsCount} context-briefed)`)
 } else {
-  console.log(`Data check passed (${people.length} people/markets, ${models.length} standardized models, 0 errors)`)
+  console.log(`Data check passed (${people.length} people/markets, ${models.length} models, ${briefedModelsCount} context-briefed, 0 errors)`)
 }

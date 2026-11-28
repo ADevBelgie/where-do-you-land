@@ -6,7 +6,7 @@
   "cutoff_label": "Jun 2026",
   "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
   "queried_at": "2026-11-27",
-  "temperature": 0.7,
+  "temperature": null,
   "n_runs": 5,
   "median_year": 2034,
   "early_10_median": 2028,
@@ -50,5 +50,48 @@
       "late_90_year": 2055,
       "rationale": "Rapid scaling and agentic progress suggest strong near-term gains, but beating every top expert at messy open-ended judgment is a much higher bar, so uncertainty is wide."
     }
-  ]
+  ],
+  "tier": "frontier",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2028,
+    "late_90_median": 2040,
+    "min_year": 2030,
+    "max_year": 2030,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2039,
+        "rationale": "Formal-math and benchmark leaps pull estimates earlier, but 21% real-freelance pass rates, eval gaming, and no continual learning show reliability gaps that justify only moderate updating."
+      },
+      {
+        "trial": 2,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2041,
+        "rationale": "Formal proofs, rising task horizons and measured R&D speedups pull my estimate earlier, but the 21% Remote Labor Index pass rate, eval gaming and missing continual learning limit the shift."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2041,
+        "rationale": "Rapid benchmark, R&D-speedup, and formal-math gains pull the forecast earlier, but low real-world freelance pass rates, eval gaming, and absent continual learning temper it."
+      },
+      {
+        "trial": 4,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2039,
+        "rationale": "Formal-math breakthroughs, faster METR doublings and measurable R&D speedups pull timelines earlier, but 21% Remote Labor Index success, eval gaming, and absent continual learning limit the update."
+      }
+    ],
+    "delta_median_years": -4
+  }
 }

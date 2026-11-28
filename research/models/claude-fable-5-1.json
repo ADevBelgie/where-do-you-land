@@ -1,0 +1,90 @@
+{
+  "id": "claude-fable-5-1",
+  "name": "Claude Fable 5.1",
+  "provider": "anthropic",
+  "tier": "frontier",
+  "cutoff_date": "2026-05",
+  "cutoff_label": "May 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-28",
+  "temperature": null,
+  "provenance_tag": "Model-elicited",
+  "n_runs": 4,
+  "median_year": 2034,
+  "early_10_median": 2028,
+  "late_90_median": 2055,
+  "min_year": 2034,
+  "max_year": 2034,
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid capability gains and scaling trends suggest broad superhuman cognitive performance plausibly within a decade, but reliability across messy open-ended judgment may lag considerably."
+    },
+    {
+      "trial": 2,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid capability gains suggest broad superhuman cognition within roughly a decade, but messy open-ended judgment and reliability lag, leaving a long uncertain tail."
+    },
+    {
+      "trial": 3,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid scaling and agentic progress suggest plausible near-term arrival, but reliability across messy open-ended judgment and surpassing every human remains a high bar with uncertain timelines."
+    },
+    {
+      "trial": 4,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid capability gains suggest plausible arrival within a decade, but reliable superiority across messy open-ended judgment may require unknown breakthroughs, widening the tail."
+    }
+  ],
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2031.5,
+    "early_10_median": 2028.5,
+    "late_90_median": 2042,
+    "min_year": 2031,
+    "max_year": 2033,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2042,
+        "rationale": "Rapid benchmark and proof progress pulls the tail earlier, but 79% RLI failure, eval gaming, and tiny net real-world speedups keep the median roughly unchanged."
+      },
+      {
+        "trial": 2,
+        "median_year": 2033,
+        "early_10_year": 2029,
+        "late_90_year": 2046,
+        "rationale": "Rapid benchmark and R&D-speedup gains pull slightly earlier, but 79% freelance failure, eval gaming, tiny net speedups, and no continual learning keep the bar distant."
+      },
+      {
+        "trial": 3,
+        "median_year": 2032,
+        "early_10_year": 2029,
+        "late_90_year": 2041,
+        "rationale": "Rapid benchmark and R&D-speedup gains pull my tails earlier, but 79% real-freelance failure, spec gaming, and no continual learning keep the median roughly unchanged."
+      },
+      {
+        "trial": 4,
+        "median_year": 2031,
+        "early_10_year": 2028,
+        "late_90_year": 2042,
+        "rationale": "Rapid benchmark gains and R&D speedups pull the median slightly earlier, but 79% freelance failure, eval gaming, and no continual learning keep broad reliable superiority years away."
+      }
+    ],
+    "delta_median_years": -2.5
+  }
+}

@@ -6,7 +6,7 @@
   "cutoff_label": "Jun 2026",
   "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
   "queried_at": "2026-11-27",
-  "temperature": 0.7,
+  "temperature": null,
   "n_runs": 5,
   "median_year": 2033,
   "early_10_median": 2028,
@@ -50,5 +50,48 @@
       "late_90_year": 2050,
       "rationale": "Rapid progress in coding and reasoning suggests the early 2030s, but reliability, long-horizon autonomy, and open-ended judgment remain uncertain hurdles that could cause long delays."
     }
-  ]
+  ],
+  "tier": "frontier",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2028,
+    "late_90_median": 2041,
+    "min_year": 2030,
+    "max_year": 2030,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2041,
+        "rationale": "Formal math breakthroughs and accelerating R&D speedups pull my estimate modestly earlier, but 79% freelance failure, eval gaming, and absent continual learning keep reliability-limited tails long."
+      },
+      {
+        "trial": 2,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2040,
+        "rationale": "Rapid horizon doubling, R&D speedups and proof milestones pull my median slightly earlier, but 79% freelance failure, eval gaming and no continual learning keep a long tail."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2041,
+        "rationale": "Accelerating task horizons, R&D speedups and formal-math results pull my median slightly earlier, but 79% freelance failure, eval gaming and no continual learning keep a long tail."
+      },
+      {
+        "trial": 4,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2041,
+        "rationale": "Formal-math breakthroughs and accelerating R&D pull my estimate slightly earlier, but 21% freelance pass rates, spec gaming and absent continual learning keep reliable superhuman breadth years away."
+      }
+    ],
+    "delta_median_years": -3
+  }
 }

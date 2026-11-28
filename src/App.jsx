@@ -118,6 +118,7 @@ export default function App() {
   const [skipped, setSkipped] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [activeFileId, setActiveFileId] = useState(null)
+  const [jumpSeq, setJumpSeq] = useState(0)
 
   const sys = useSystemTheme()
   const shown = theme === 'auto' ? sys : theme
@@ -152,14 +153,15 @@ export default function App() {
   useThemeColor(theme)
 
   const handleJumpFile = id => {
-    if (id.startsWith('model-')) {
+    if (id.startsWith('model-summary')) {
       document.getElementById('models')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
     setActiveFileId(id)
+    setJumpSeq(s => s + 1)
     setTimeout(() => {
       document.getElementById(`file-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 60)
+    }, 80)
   }
 
   const themeButton = (
@@ -184,10 +186,10 @@ export default function App() {
             <a className="topbar__title" href="#top">Where Do You Land?</a>
             <div className="topbar__where">
               <nav className="topbar__nav" aria-label="Page sections">
-                <a href="#spectrum">By When Made</a>
-                <a href="#shifts">Pre-2020 → 2026 Shifts</a>
+                <a href="#spectrum">Forecasts</a>
+                <a href="#shifts">2020 → 2026 Shifts</a>
                 <a href="#models">AI Models ({data.models.length})</a>
-                <a href="#sources">Source Files ({data.people.length})</a>
+                <a href="#sources">Sources ({data.people.length + data.models.length})</a>
               </nav>
             </div>
             <div className="topbar__controls">{themeButton}</div>
@@ -202,7 +204,7 @@ export default function App() {
             {!revealed && themeButton}
           </div>
           <p className="hero__subtitle">
-            Pick a single date for when AI surpasses humans at all cognitive work.
+            Pick a single date for when AI reliably outperforms every human across virtually all computer-based intellectual work.
           </p>
           <div className="hero-sources">
             <div className="hero-sources__row">
@@ -286,15 +288,19 @@ export default function App() {
               />
               <ModelElicitation
                 models={data.models}
+                people={data.people}
+                metadata={data.metadata}
                 userYear={userYear}
                 userRange={userRange}
                 skipped={skipped}
+                onJumpFile={handleJumpFile}
               />
               <SourceDirectory
                 people={data.people}
                 models={data.models}
                 activeFileId={activeFileId}
                 setActiveFileId={setActiveFileId}
+                jumpSeq={jumpSeq}
               />
             </>
           )}

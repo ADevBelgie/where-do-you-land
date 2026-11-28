@@ -1,57 +1,7 @@
-import { useEffect, useState } from 'react'
-
-export const DATA_AS_OF = '2026-11-27'
-export const DATA_AS_OF_LABEL = '27 November 2026'
+export const DATA_AS_OF = '2026-11-28'
+export const DATA_AS_OF_LABEL = '28 November 2026'
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-export function daysSince(iso = DATA_AS_OF, now = Date.now()) {
-  return Math.max(0, Math.floor((now - Date.parse(iso + 'T00:00:00Z')) / 86400000))
-}
-
-export function decayTier(days) {
-  if (days >= 240) return 'alarm'
-  if (days >= 90) return 'warn'
-  return 'calm'
-}
-
-export function useDaysSince() {
-  const [days, setDays] = useState(0)
-  useEffect(() => { setDays(daysSince()) }, [])
-  return days
-}
-
-export function formatShortDate(iso) {
-  if (!iso) return ''
-  const d = new Date(iso + 'T00:00:00Z')
-  return `${d.getUTCDate()} ${MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-}
-
-export function formatMonthYear(iso) {
-  if (!iso) return ''
-  const d = new Date(iso + 'T00:00:00Z')
-  return `${MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-}
-
-export function isoToDecimalYear(iso) {
-  if (!iso) return null
-  const [y, m, d] = iso.split('-').map(Number)
-  return y + ((m - 1) + (d - 1) / 30.4375) / 12
-}
-
-export function decimalYearToLabel(year, { long = false, capPlus = 2040.5 } = {}) {
-  if (year >= capPlus) return '2040+'
-  const wholeYear = Math.floor(year)
-  let monthIdx = Math.round((year - wholeYear) * 12)
-  let y = wholeYear
-  if (monthIdx >= 12) {
-    monthIdx = 0
-    y += 1
-  }
-  const names = long ? MONTHS_LONG : MONTHS_SHORT
-  return `${names[monthIdx]} ${y}`
-}
 
 export const MONTHS_2027 = MONTHS_SHORT.map((name, idx) => ({
   index: idx,
@@ -70,11 +20,35 @@ export const TIMELINE_STOPS = [
 
 export function formatTimelineValue(val) {
   if (val >= 2050) return '2050+'
+  if (val < 2027) return 'Late 2026'
   if (val < 2027.96) {
     const mIdx = Math.max(0, Math.min(11, Math.round((val - 2027) * 12)))
     return `${MONTHS_SHORT[mIdx]} 2027`
   }
   return String(Math.round(val))
+}
+
+export function formatCompactYear(year) {
+  if (year >= 2050) return '2050+'
+  if (year < 2027) return 'Late 2026'
+  if (year < 2027.96) {
+    const mIdx = Math.max(0, Math.min(11, Math.round((year - 2027) * 12)))
+    return `${MONTHS_SHORT[mIdx]} 2027`
+  }
+  if (Math.abs(year - Math.round(year)) < 0.12) return String(Math.round(year))
+  const yr = Math.floor(year)
+  const frac = year - yr
+  if (frac >= 0.65) return `Late ${yr}`
+  if (frac <= 0.35) return `Early ${yr}`
+  return `Mid ${yr}`
+}
+
+export function cutoffToDecimalYear(ym) {
+  if (!ym) return 2025.5
+  const [yStr, mStr] = ym.split('-')
+  const y = Number(yStr)
+  const m = Number(mStr || 6)
+  return y + (m - 0.5) / 12
 }
 
 export function nearestStopIndex(val) {

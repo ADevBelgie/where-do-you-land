@@ -1,0 +1,90 @@
+{
+  "id": "claude-opus-4-7",
+  "name": "Claude Opus 4.7",
+  "provider": "anthropic",
+  "tier": "frontier",
+  "cutoff_date": "2026-01",
+  "cutoff_label": "Jan 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-28",
+  "temperature": null,
+  "provenance_tag": "Model-elicited",
+  "n_runs": 4,
+  "median_year": 2037,
+  "early_10_median": 2029,
+  "late_90_median": 2060,
+  "min_year": 2034,
+  "max_year": 2037,
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2060,
+      "rationale": "Rapid LLM progress suggests plausible arrival in the 2030s, but messy judgment and reliability across all domains historically prove harder than benchmarks imply."
+    },
+    {
+      "trial": 2,
+      "median_year": 2037,
+      "early_10_year": 2029,
+      "late_90_year": 2060,
+      "rationale": "Rapid LLM progress suggests plausible arrival within a decade, but robust reliability across messy open-ended judgment likely requires further breakthroughs, widening the tail."
+    },
+    {
+      "trial": 3,
+      "median_year": 2037,
+      "early_10_year": 2029,
+      "late_90_year": 2060,
+      "rationale": "Rapid LLM progress suggests plausible arrival within a decade, but messy open-ended judgment and reliability across all domains historically prove harder than benchmark gains imply."
+    },
+    {
+      "trial": 4,
+      "median_year": 2037,
+      "early_10_year": 2029,
+      "late_90_year": 2060,
+      "rationale": "Rapid LLM progress suggests plausible arrival within a decade, but robust open-ended judgment and reliability across all domains historically take longer than optimistic forecasts predict."
+    }
+  ],
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2027.5,
+    "late_90_median": 2040,
+    "min_year": 2030,
+    "max_year": 2030,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2040,
+        "rationale": "Strong benchmark and formalization gains plus measurable R&D speedup pull the median earlier, but 78.75% freelance failure, spec-gaming, and flat macro productivity keep the tail long."
+      },
+      {
+        "trial": 2,
+        "median_year": 2030,
+        "early_10_year": 2027,
+        "late_90_year": 2040,
+        "rationale": "Strong benchmark and formalization gains plus measurable R&D speedups pull the median earlier, but the 21% Remote Labor Index and persistent reliability/continual-learning gaps keep substantial tail risk later."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2027,
+        "late_90_year": 2038,
+        "rationale": "Rapid benchmark saturation and formal math wins pull median earlier, but 21% RLI pass rate, spec-gaming, no continual learning, and flat macro productivity prevent collapsing tails."
+      },
+      {
+        "trial": 4,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2040,
+        "rationale": "Strong capability benchmarks and R&D speedups pull the median earlier, but 78.75% RLI failure, spec-gaming, and flat macro productivity keep the tail wide."
+      }
+    ],
+    "delta_median_years": -7
+  }
+}

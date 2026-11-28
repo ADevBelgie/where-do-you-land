@@ -1,20 +1,20 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
+import { quantile } from 'd3-array'
 import { scaleLinear } from 'd3-scale'
 import { C, Figure, LegendItem, Tooltip, svgSize, usePinnableTip } from './kit.jsx'
 import { ProvenanceChip } from '../components/ProvenanceChip.jsx'
-import { formatTimelineValue } from '../lib/dates.js'
+import { formatCompactYear, formatTimelineValue } from '../lib/dates.js'
 import { GROUP_LABELS, SCOPE_FILTERS, SCOPES, matchesScopeFilter, tagKey } from '../lib/provenance.js'
 
-function providerColor(provider) {
-  if (provider === 'gemini') return C.google
-  if (provider === 'anthropic') return C.anthropic
-  if (provider === 'openai') return C.openai
-  if (provider === 'xai') return C.xai
-  return C.model
+const LOG_BASE = 2026.5
+const LOG_MAX = 2051
+
+function toLog(year) {
+  return Math.log1p(Math.max(0, Math.min(LOG_MAX, year) - LOG_BASE))
 }
 
 function itemColor(item) {
-  if (item.kind === 'model') return providerColor(item.provider)
+  if (item.kind === 'model_summary') return C.model
   return C[tagKey(item.provenance_tag)] ?? C.estimate
 }
 
@@ -26,7 +26,7 @@ function getEraBucket(madeDate) {
 const ERA_ORDER = [
   { id: 'late_2026', title: 'Made Late 2026 (Oct–Nov 2026)' },
   { id: 'earlier_2024_2026', title: 'Made Earlier (2024 – Sep 2026)' },
-  { id: 'models_nov26', title: 'AI Models (Queried 27 Nov 2026 · Sorted by Cutoff)' },
+  { id: 'models_nov26', title: 'AI Models Summary (21 Models · See Section 04)' },
 ]
 
 const GROUP_ORDER = ['author', 'frontier_insiders', 'collectives_markets', 'researchers', 'models']
@@ -34,8 +34,8 @@ const GROUP_ORDER = ['author', 'frontier_insiders', 'collectives_markets', 'rese
 export default function TimelineSpectrum({ people, models, userYear, userRange, skipped, onJumpFile }) {
   const [orgMode, setOrgMode] = useState('when') // 'when' | 'group'
   const [scopeFilter, setScopeFilter] = useState('all')
-  const [zoom, setZoom] = useState('zoom2036') // 'zoom2036' | 'full'
   const tip = usePinnableTip({ focusOnKeyPin: true })
+  const clipId = useId()
 
   const unifiedEntries = useMemo(() => {
     const humanRows = people.map(p => ({
@@ -48,6 +48,7 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
       scope: p.scope,
       provenance_tag: p.provenance_tag,
       year: p.current.year,
+      compactYear: formatCompactYear(p.current.year),
       minYear: null,
       maxYear: null,
       window: p.current.window,
@@ -59,29 +60,63 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
       kind: 'person',
     }))
 
-    const modelRows = models.map(m => ({
-      id: `model-${m.id}`,
-      name: m.name,
-      provider: m.provider,
-      subLabel: `Cutoff ${m.cutoff_label}`,
-      sortDate: m.cutoff_date,
-      group: 'models',
-      era: 'models_nov26',
-      scope: 'disembodied_asi',
-      provenance_tag: m.provenance_tag,
-      year: m.median_year,
-      minYear: m.min_year,
-      maxYear: m.max_year,
-      window: `Median ${m.median_year} (trials ${m.min_year}–${m.max_year}, 10–90% ${m.early_10_median}–${m.late_90_median})`,
-      quote: m.runs[0]?.rationale || '',
-      affiliation: `${m.provider === 'gemini' ? 'Google' : 'Anthropic'} · ${m.n_runs} trials`,
-      sourceTitle: `Cutoff docs (${m.cutoff_label})`,
-      sourceUrl: m.cutoff_url,
-      filePath: m.file_path,
-      kind: 'model',
-    }))
+    const blindMeds = models.map(m => m.median_year).sort((a, b) => a - b)
+    const briefedMeds = models.filter(m => m.briefed).map(m => m.briefed.median_year).sort((a, b) => a - b)
+    const modelSummaries = []
 
-    return [...humanRows, ...modelRows]
+    if (blindMeds.length > 0) {
+      const q25 = quantile(blindMeds, 0.25)
+      const q50 = quantile(blindMeds, 0.5)
+      const q75 = quantile(blindMeds, 0.75)
+      modelSummaries.push({
+        id: 'model-summary-blind',
+        name: `AI Models · Cutoff-Only (${models.length})`,
+        subLabel: 'Blind median',
+        sortDate: '2026-11-27',
+        group: 'models',
+        era: 'models_nov26',
+        scope: 'disembodied_asi',
+        provenance_tag: 'Model-elicited',
+        year: q50,
+        compactYear: formatCompactYear(q50),
+        minYear: q25,
+        maxYear: q75,
+        window: `Median ${q50} · IQR ${q25}–${q75} across ${models.length} models`,
+        quote: 'Standardized zero-priming elicitation based solely on each model’s pre-cutoff weights (Section 04A).',
+        affiliation: `${models.length} models · 4–5 trials each`,
+        sourceTitle: 'Section 04: AI model distribution',
+        sourceUrl: '',
+        kind: 'model_summary',
+      })
+    }
+
+    if (briefedMeds.length > 0) {
+      const q25 = quantile(briefedMeds, 0.25)
+      const q50 = quantile(briefedMeds, 0.5)
+      const q75 = quantile(briefedMeds, 0.75)
+      modelSummaries.push({
+        id: 'model-summary-briefed',
+        name: `AI Models · Nov 2026 (${briefedMeds.length})`,
+        subLabel: 'Briefed median',
+        sortDate: '2026-11-28',
+        group: 'models',
+        era: 'models_nov26',
+        scope: 'disembodied_asi',
+        provenance_tag: 'Model-elicited',
+        year: q50,
+        compactYear: formatCompactYear(q50),
+        minYear: q25,
+        maxYear: q75,
+        window: `Median ${q50} · IQR ${q25}–${q75} after Nov 2026 empirical briefing`,
+        quote: 'Same models given a balanced empirical summary of Nov 2026 advances and bottlenecks (Section 04B).',
+        affiliation: `${briefedMeds.length} models · 4 trials each`,
+        sourceTitle: 'Section 04: Context shift graph',
+        sourceUrl: '',
+        kind: 'model_summary',
+      })
+    }
+
+    return [...humanRows, ...modelSummaries]
   }, [people, models])
 
   const countsByScope = useMemo(() => {
@@ -97,9 +132,7 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
     if (orgMode === 'when') {
       return ERA_ORDER.map(era => {
         const items = filtered.filter(e => e.era === era.id)
-        if (era.id === 'models_nov26') {
-          items.sort((a, b) => a.sortDate.localeCompare(b.sortDate) || a.year - b.year)
-        } else {
+        if (era.id !== 'models_nov26') {
           items.sort((a, b) => (a.group === 'author' ? -1 : b.group === 'author' ? 1 : b.sortDate.localeCompare(a.sortDate) || a.year - b.year))
         }
         return { id: era.id, title: era.title, items }
@@ -108,28 +141,31 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
 
     return GROUP_ORDER.map(g => {
       const items = filtered.filter(e => e.group === g)
-      items.sort((a, b) => a.year - b.year)
+      if (g !== 'models') items.sort((a, b) => a.year - b.year)
       return { id: g, title: GROUP_LABELS[g], items }
     }).filter(s => s.items.length > 0)
   }, [unifiedEntries, scopeFilter, orgMode])
 
-  const domainMax = zoom === 'zoom2036' ? 2036.5 : 2051.5
-  const ticks = zoom === 'zoom2036' ? [2027, 2029, 2031, 2033, 2035] : [2027, 2030, 2035, 2040, 2045, 2050]
-
   const renderChart = width => {
     const w = Math.max(300, width)
     const stacked = w < 640
-    const labelW = stacked ? 0 : Math.min(260, Math.round(w * 0.38))
+    const labelW = stacked ? 0 : Math.min(285, Math.round(w * 0.4))
     const x0 = labelW + 14
-    const x1 = w - 24
-    const x = scaleLinear().domain([2026.5, domainMax]).range([x0, x1]).clamp(true)
+    const x1 = w - 20
+    const xScale = scaleLinear().domain([toLog(LOG_BASE), toLog(LOG_MAX)]).range([x0, x1]).clamp(true)
+    const xAt = yr => xScale(toLog(yr))
 
-    const rowH = stacked ? 50 : 32
+    const ticks = w < 460
+      ? [2027, 2028, 2030, 2035, 2040, 2050]
+      : [2027, 2028, 2029, 2030, 2032, 2035, 2040, 2050]
+
+    const topAxisY = 30
+    const rowH = stacked ? 48 : 31
     const headH = 26
-    let y = 8
+    let y = topAxisY + 8
 
-    const userRow = !skipped ? { top: y, cy: y + (stacked ? 32 : 16) } : null
-    if (!skipped) y += rowH + 10
+    const userRow = !skipped ? { top: y, cy: y + (stacked ? 30 : 15) } : null
+    if (!skipped) y += rowH + 8
 
     const layout = sections.map(sec => {
       const headY = y
@@ -137,9 +173,9 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
       const items = sec.items.map(item => {
         const top = y
         y += rowH
-        return { item, top, cy: top + (stacked ? 32 : 16) }
+        return { item, top, cy: top + (stacked ? 30 : 15) }
       })
-      y += 10
+      y += 8
       return { ...sec, headY, items }
     })
 
@@ -150,32 +186,50 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
 
     return (
       <>
-        <svg {...svgSize(w, height)} role="group" aria-label="Predictions timeline organized by when each prediction was made">
+        <svg {...svgSize(w, height)} role="group" aria-label="Predictions timeline on a non-linear log-horizon scale">
+          <defs>
+            {!stacked && (
+              <clipPath id={clipId}>
+                <rect x={0} y={0} width={Math.max(40, labelW - 4)} height={height} />
+              </clipPath>
+            )}
+          </defs>
+
+          <text x={x0} y={10} fontSize={10} fill={C.ink3} fontFamily="var(--font-mono)">
+            Log-horizon scale →
+          </text>
+
           {ticks.map(t => (
             <g key={t} aria-hidden="true">
-              <line x1={x(t)} x2={x(t)} y1={4} y2={axisY} stroke={C.grid} strokeWidth={1} />
-              <text x={x(t)} y={axisY + 16} fontSize={11} fill={C.ink3} textAnchor="middle" fontFamily="var(--font-mono)">
-                {t === 2050 ? '2050+' : t}
+              <text x={xAt(t)} y={23} fontSize={10.5} fill={C.ink3} textAnchor="middle" fontFamily="var(--font-mono)">
+                {t >= 2050 ? '2050+' : t}
+              </text>
+              <line x1={xAt(t)} x2={xAt(t)} y1={topAxisY} y2={axisY} stroke={C.grid} strokeWidth={1} />
+              <text x={xAt(t)} y={axisY + 16} fontSize={10.5} fill={C.ink3} textAnchor="middle" fontFamily="var(--font-mono)">
+                {t >= 2050 ? '2050+' : t}
               </text>
             </g>
           ))}
+          <line x1={x0} x2={x1} y1={topAxisY} y2={topAxisY} stroke={C.rule} strokeWidth={1} />
           <line x1={x0} x2={x1} y1={axisY} y2={axisY} stroke={C.rule} strokeWidth={1} />
 
           {/* User pinned reference row & vertical line */}
           {userRow && (
             <g>
-              <line
-                x1={x(userYear)}
-                x2={x(userYear)}
-                y1={userRow.cy}
-                y2={axisY}
-                stroke={C.accent}
-                strokeWidth={1.6}
-                strokeDasharray="4 3"
-                opacity={0.7}
-              />
+              {!stacked && (
+                <line
+                  x1={xAt(userYear)}
+                  x2={xAt(userYear)}
+                  y1={topAxisY}
+                  y2={axisY}
+                  stroke={C.accent}
+                  strokeWidth={1.6}
+                  strokeDasharray="4 3"
+                  opacity={0.72}
+                />
+              )}
               <rect x={0} y={userRow.top} width={w} height={rowH - 2} rx={6} fill={C.accentSoft} opacity={0.42} />
-              <text x={6} y={stacked ? userRow.top + 15 : userRow.cy + 4} fontSize={12} fontWeight={700} fill={C.accent}>
+              <text x={6} y={stacked ? userRow.top + 14 : userRow.cy + 4} fontSize={12} fontWeight={700} fill={C.accent}>
                 You · {userLabel}
                 {userRange?.enabled && (
                   <tspan dx={6} fontWeight={500} fontSize={10.5} fill={C.ink2}>
@@ -185,8 +239,8 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
               </text>
               {userRange?.enabled && (
                 <line
-                  x1={x(userRange.low)}
-                  x2={x(userRange.high)}
+                  x1={xAt(userRange.low)}
+                  x2={xAt(userRange.high)}
                   y1={userRow.cy}
                   y2={userRow.cy}
                   stroke={C.accent}
@@ -196,7 +250,7 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
                 />
               )}
               <path
-                d={`M ${x(userYear)} ${userRow.cy - 7} L ${x(userYear) + 7} ${userRow.cy} L ${x(userYear)} ${userRow.cy + 7} L ${x(userYear) - 7} ${userRow.cy} Z`}
+                d={`M ${xAt(userYear)} ${userRow.cy - 7} L ${xAt(userYear) + 7} ${userRow.cy} L ${xAt(userYear)} ${userRow.cy + 7} L ${xAt(userYear) - 7} ${userRow.cy} Z`}
                 fill={C.accent}
                 stroke={C.paper}
                 strokeWidth={1.2}
@@ -211,9 +265,13 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
               </text>
               {sec.items.map(({ item, top, cy }) => {
                 const color = itemColor(item)
-                const cx = x(item.year)
-                const clipped = item.year > domainMax
+                const cx = xAt(item.year)
                 const isActive = tip.active === item.id
+                const hasIqr = item.minYear != null && item.maxYear != null
+                const barLeft = hasIqr ? xAt(item.minYear) : cx
+                const barRight = hasIqr ? xAt(item.maxYear) : cx
+                const flipLeft = barRight > x1 - 70
+                const labelX = flipLeft ? barLeft - 9 : barRight + 9
 
                 return (
                   <g
@@ -231,52 +289,64 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
                       fill={isActive ? C.grid : 'transparent'}
                       fillOpacity={isActive ? 0.65 : 0}
                     />
-                    <text x={4} y={stacked ? top + 14 : cy + 4} fontSize={12} fontWeight={600} fill={C.ink}>
-                      {item.name}
-                      <tspan dx={6} fontSize={10.5} fontWeight={500} fill={C.ink3} fontFamily="var(--font-mono)">
-                        {item.subLabel}
-                      </tspan>
-                    </text>
+                    {stacked && !skipped && (
+                      <line
+                        x1={xAt(userYear)}
+                        x2={xAt(userYear)}
+                        y1={cy - 9}
+                        y2={cy + 9}
+                        stroke={C.accent}
+                        strokeWidth={1.5}
+                        strokeDasharray="3 2"
+                        opacity={0.7}
+                      />
+                    )}
+                    <g clipPath={!stacked ? `url(#${clipId})` : undefined}>
+                      <text x={4} y={stacked ? top + 14 : cy + 4} fontSize={12} fontWeight={600} fill={C.ink}>
+                        {item.name}
+                        <tspan dx={5} fontSize={10} fontWeight={500} fill={C.ink3} fontFamily="var(--font-mono)">
+                          {item.subLabel}
+                        </tspan>
+                      </text>
+                    </g>
 
                     {!stacked && <line x1={x0} x2={cx} y1={cy} y2={cy} stroke={C.grid} strokeWidth={1} />}
 
-                    {item.minYear != null && item.maxYear != null && !clipped && (
+                    {hasIqr && (
                       <line
-                        x1={x(item.minYear)}
-                        x2={x(item.maxYear)}
+                        x1={barLeft}
+                        x2={barRight}
                         y1={cy}
                         y2={cy}
                         stroke={color}
-                        strokeWidth={3}
+                        strokeWidth={3.5}
                         opacity={0.45}
                         strokeLinecap="round"
                       />
                     )}
 
-                    {clipped ? (
-                      <g>
-                        <line x1={x1 - 18} x2={x1 - 2} y1={cy} y2={cy} stroke={color} strokeWidth={2} />
-                        <path d={`M ${x1 - 7} ${cy - 4} L ${x1} ${cy} L ${x1 - 7} ${cy + 4}`} fill="none" stroke={color} strokeWidth={2} />
-                        <text x={x1 - 22} y={cy + 4} fontSize={10} fontWeight={600} fill={color} textAnchor="end" fontFamily="var(--font-mono)">
-                          {item.year >= 2050 ? '2050+' : Math.round(item.year)} →
-                        </text>
-                      </g>
+                    {item.kind === 'model_summary' ? (
+                      <path
+                        d={`M ${cx} ${cy - 6} L ${cx + 6} ${cy} L ${cx} ${cy + 6} L ${cx - 6} ${cy} Z`}
+                        fill={color}
+                        stroke={C.paper}
+                        strokeWidth={1}
+                      />
                     ) : (
-                      <>
-                        <circle cx={cx} cy={cy} r={5.5} fill={color} stroke={C.paper} strokeWidth={1} />
-                        <text
-                          x={cx + (cx > (stacked ? (x0 + x1) / 2 : x1 - 110) ? -9 : 9)}
-                          y={cy + 4}
-                          fontSize={10.5}
-                          fill={C.ink2}
-                          textAnchor={cx > (stacked ? (x0 + x1) / 2 : x1 - 110) ? 'end' : 'start'}
-                        >
-                          {stacked
-                            ? (item.year >= 2050 ? '2050+' : (Number.isInteger(item.year) ? item.year : item.year.toFixed(1)))
-                            : item.window}
-                        </text>
-                      </>
+                      <circle cx={cx} cy={cy} r={5.3} fill={color} stroke={C.paper} strokeWidth={1} />
                     )}
+
+                    <text
+                      x={labelX}
+                      y={cy + 3.5}
+                      fontSize={10.5}
+                      fontWeight={500}
+                      fill={C.ink2}
+                      textAnchor={flipLeft ? 'end' : 'start'}
+                      fontFamily="var(--font-mono)"
+                    >
+                      {item.compactYear}
+                    </text>
                   </g>
                 )
               })}
@@ -299,7 +369,7 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
             <span className="tip-line"><strong>Forecast:</strong> {act.item.window}</span>
             {act.item.quote && <span className="tip-line tip-muted">“{act.item.quote}”</span>}
             <span className="tip-line" style={{ marginTop: '0.35rem', display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
-              {act.item.sourceUrl.startsWith('http') && (
+              {act.item.sourceUrl?.startsWith('http') && (
                 <a href={act.item.sourceUrl} target="_blank" rel="noopener noreferrer">Primary source ↗</a>
               )}
               <button
@@ -308,7 +378,7 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
                 style={{ fontSize: '0.76rem' }}
                 onClick={() => { tip.clear(); onJumpFile(act.item.id) }}
               >
-                Open source file →
+                {act.item.kind === 'model_summary' ? 'Explore all 21 models in Section 04 →' : 'Open source file →'}
               </button>
             </span>
           </Tooltip>
@@ -320,12 +390,12 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
   return (
     <section className="section" id="spectrum" aria-labelledby="spectrum-heading">
       <span className="section__num" aria-hidden="true">02</span>
-      <h2 id="spectrum-heading" className="section__title">Predictions organized by when they were made</h2>
+      <h2 id="spectrum-heading" className="section__title">Current forecasts across experts, markets &amp; AI models</h2>
 
       <Figure
         id="timeline-spectrum"
-        title="Current forecasts across experts, markets, and AI models"
-        subtitle="Click any row for quote & source · Dates beside names show publication or model training cutoff."
+        title="Where the field lands on a full-range log-horizon axis"
+        subtitle="Full 2027–2050+ horizon on a log scale so near-term forecasts don’t collide. Click any row for full wording & source."
         aside={
           <>
             <div className="rail-group" role="group" aria-labelledby="rail-order">
@@ -346,27 +416,6 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
                   onClick={() => { tip.clear(); setOrgMode('group') }}
                 >
                   Group
-                </button>
-              </div>
-            </div>
-            <div className="rail-group" role="group" aria-labelledby="rail-range">
-              <p className="rail-label" id="rail-range">Range</p>
-              <div className="rail-segmented">
-                <button
-                  type="button"
-                  className={zoom === 'zoom2036' ? 'is-active' : ''}
-                  aria-pressed={zoom === 'zoom2036'}
-                  onClick={() => { tip.clear(); setZoom('zoom2036') }}
-                >
-                  2026–36
-                </button>
-                <button
-                  type="button"
-                  className={zoom === 'full' ? 'is-active' : ''}
-                  aria-pressed={zoom === 'full'}
-                  onClick={() => { tip.clear(); setZoom('full') }}
-                >
-                  2026–50+
                 </button>
               </div>
             </div>
@@ -392,15 +441,14 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
         legend={
           <>
             {!skipped && <LegendItem color={C.accent} shape="diamond" label="Your prediction" />}
-            <LegendItem color={C.google} label="Google (Gemini)" />
-            <LegendItem color={C.anthropic} label="Anthropic (Claude)" />
             <LegendItem color={C.vendor} label="Lab / Insider" />
             <LegendItem color={C.estimate} label="Independent Estimate" />
             <LegendItem color={C.market} label="Market" />
+            <LegendItem color={C.model} shape="diamond" label="AI Models Median (IQR)" />
             <LegendItem color={C.conversation} label="Author (27 Nov)" />
           </>
         }
-        source="research/people/*.md & research/models/*.json (27 Nov 2026)"
+        source="research/people/*.md & research/models/*.json (28 Nov 2026)"
       >
         {width => renderChart(width)}
       </Figure>

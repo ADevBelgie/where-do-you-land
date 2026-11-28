@@ -50,5 +50,48 @@
       "late_90_year": 2042,
       "rationale": "Rapid LLM progress suggests human-level computer-based work is plausible within a decade, but reliably surpassing all humans on messy open-ended tasks adds significant uncertainty."
     }
-  ]
+  ],
+  "tier": "frontier",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2028,
+    "late_90_median": 2036,
+    "min_year": 2030,
+    "max_year": 2030,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2036,
+        "rationale": "Benchmark breakthroughs and R&D speedups are striking, but the Remote Labor Index and net productivity gaps show real-world reliability lags benchmarks by years, tempering acceleration."
+      },
+      {
+        "trial": 2,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2036,
+        "rationale": "Benchmark breakthroughs and R&D speedups are striking, but the Remote Labor Index gap, eval gaming, and negligible macro productivity gains show real-world reliability lags substantially behind narrow benchmarks."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2036,
+        "rationale": "Benchmark breakthroughs and R&D speedups are striking but the Remote Labor Index and net productivity gaps show real-world reliability lags benchmarks by years, tempering acceleration."
+      },
+      {
+        "trial": 4,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2036,
+        "rationale": "Benchmark gains and formal math breakthroughs accelerate the timeline, but persistent failures on messy real-world tasks and minimal macro productivity impact warrant only a moderate pull-in."
+      }
+    ],
+    "delta_median_years": -2
+  }
 }

@@ -1,13 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ProvenanceChip } from './ProvenanceChip.jsx'
-import { GROUP_LABELS, SCOPES } from '../lib/provenance.js'
+import { GROUP_LABELS, SCOPES, TIERS, providerName } from '../lib/provenance.js'
 
-export default function SourceDirectory({ people, models, activeFileId, setActiveFileId }) {
+export default function SourceDirectory({ people, models, activeFileId, setActiveFileId, jumpSeq }) {
   const [groupFilter, setGroupFilter] = useState('all')
 
-  const visiblePeople = groupFilter === 'all'
-    ? people
-    : people.filter(p => (groupFilter === 'shifted' ? Boolean(p.pre2020) : p.group === groupFilter))
+  useEffect(() => {
+    if (!activeFileId) return
+    if (activeFileId.startsWith('model-')) setGroupFilter('models')
+    else setGroupFilter('all')
+  }, [activeFileId, jumpSeq])
+
+  const showModels = groupFilter === 'models'
+  const visiblePeople = showModels
+    ? []
+    : groupFilter === 'all'
+      ? people
+      : people.filter(p => (groupFilter === 'shifted' ? Boolean(p.pre2020) : p.group === groupFilter))
 
   return (
     <section className="section" id="sources" aria-labelledby="sources-heading">
@@ -24,7 +33,7 @@ export default function SourceDirectory({ people, models, activeFileId, setActiv
           aria-pressed={groupFilter === 'all'}
           onClick={() => setGroupFilter('all')}
         >
-          All people &amp; markets ({people.length})
+          People &amp; markets ({people.length})
         </button>
         <button
           type="button"
@@ -45,6 +54,14 @@ export default function SourceDirectory({ people, models, activeFileId, setActiv
             {GROUP_LABELS[g]}
           </button>
         ))}
+        <button
+          type="button"
+          className={`filter-pill${groupFilter === 'models' ? ' is-active' : ''}`}
+          aria-pressed={groupFilter === 'models'}
+          onClick={() => setGroupFilter('models')}
+        >
+          AI Models ({models.length})
+        </button>
       </div>
 
       <div className="source-cards-grid">
@@ -106,6 +123,57 @@ export default function SourceDirectory({ people, models, activeFileId, setActiv
                     <code>{p.current.source_url}</code>
                   )}
                 </div>
+              </div>
+            </details>
+          )
+        })}
+
+        {showModels && models.map(m => {
+          const domId = `model-${m.id}`
+          const isOpen = activeFileId === domId
+          return (
+            <details
+              key={m.id}
+              id={`file-${domId}`}
+              className={`person-card${isOpen ? ' is-flash' : ''}`}
+              open={isOpen}
+              onToggle={e => {
+                if (e.currentTarget.open) setActiveFileId(domId)
+                else if (isOpen) setActiveFileId(null)
+              }}
+            >
+              <summary className="person-card__summary">
+                <div>
+                  <strong>{m.name}</strong> <span className="tip-muted">· {providerName(m.provider)}</span>
+                  <div className="person-card__meta">
+                    <ProvenanceChip tag={m.provenance_tag} />
+                    {m.tier && <span className="scope-badge">{TIERS[m.tier]?.short ?? m.tier}</span>}
+                    <span className="stale-badge">Cutoff {m.cutoff_label}</span>
+                  </div>
+                </div>
+                <span className="person-card__year">
+                  {m.median_year}
+                  {m.briefed ? ` → ${m.briefed.median_year}` : ''}
+                </span>
+              </summary>
+
+              <div className="person-card__body">
+                <p className="tip-muted" style={{ marginTop: 0 }}>
+                  Source file: <code>{m.file_path}</code> ·{' '}
+                  <a href={m.cutoff_url} target="_blank" rel="noopener noreferrer">Official cutoff documentation ↗</a>
+                </p>
+                <div className="quote-block">
+                  <strong>Blind Cutoff-Only ({m.n_runs} trials):</strong> Median {m.median_year} · 10–90% {m.early_10_median}–{m.late_90_median}
+                  <br />
+                  <span className="tip-muted">“{m.runs[0]?.rationale}”</span>
+                </div>
+                {m.briefed && (
+                  <div className="quote-block">
+                    <strong>With Nov 2026 Empirical Briefing ({m.briefed.n_runs} trials):</strong> Median {m.briefed.median_year} ({m.briefed.delta_median_years >= 0 ? '+' : ''}{m.briefed.delta_median_years} yrs) · 10–90% {m.briefed.early_10_median}–{m.briefed.late_90_median}
+                    <br />
+                    <span className="tip-muted">“{m.briefed.runs[0]?.rationale}”</span>
+                  </div>
+                )}
               </div>
             </details>
           )

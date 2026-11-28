@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
 import { scaleLinear } from 'd3-scale'
 import { C, Figure, LegendItem, Tooltip, svgSize, usePinnableTip } from './kit.jsx'
 import { formatTimelineValue } from '../lib/dates.js'
 
 export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile }) {
   const tip = usePinnableTip({ focusOnKeyPin: true })
+  const clipId = useId()
 
   const rows = useMemo(() => {
     return people
@@ -19,50 +20,102 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
   const renderChart = width => {
     const w = Math.max(300, width)
     const stacked = w < 640
-    const labelW = stacked ? 0 : 210
+    const labelW = stacked ? 0 : 245
     const x0 = labelW + 16
-    const x1 = w - 26
-    const x = scaleLinear().domain([2021, 2056]).range([x0, x1]).clamp(true)
+    const x1 = w - 22
+    const x = scaleLinear().domain([2021, 2058]).range([x0, x1]).clamp(true)
 
-    const rowH = stacked ? 54 : 38
-    let y = 16
+    const topAxisY = 32
+    const rowH = stacked ? 54 : 40
+    let y = topAxisY + 10
     const items = rows.map(r => {
       const top = y
       y += rowH
-      return { r, top, cy: top + (stacked ? 35 : 19) }
+      return { r, top, cy: top + (stacked ? 35 : 21) }
     })
     const axisY = y + 8
     const height = axisY + 28
-    const ticks = [2025, 2030, 2035, 2040, 2045, 2050, 2055]
+    const ticks = w < 460 ? [2025, 2035, 2045, 2055] : [2025, 2030, 2035, 2040, 2045, 2050, 2055]
     const act = tip.datum
     const userLabel = formatTimelineValue(userYear)
+
+    const placeEndpointLabel = (px, otherX, text, fill, weight = 500, cy) => {
+      const wantLeft = px <= otherX
+      const nearLeftEdge = px - x0 < 62
+      const nearRightEdge = x1 - px < 68
+
+      if (wantLeft && !nearLeftEdge) {
+        return (
+          <text x={px - 9} y={cy + 3.5} fontSize={10} fontWeight={weight} fill={fill} textAnchor="end" fontFamily="var(--font-mono)">
+            {text}
+          </text>
+        )
+      }
+      if (!wantLeft && !nearRightEdge) {
+        return (
+          <text x={px + 9} y={cy + 3.5} fontSize={10} fontWeight={weight} fill={fill} textAnchor="start" fontFamily="var(--font-mono)">
+            {text}
+          </text>
+        )
+      }
+      // Near chart boundary: place cleanly above the dot, clamped inside [x0, x1]
+      const anchor = nearRightEdge ? 'end' : 'start'
+      const tx = nearRightEdge ? Math.min(x1 - 2, px + 4) : Math.max(x0 + 2, px - 4)
+      return (
+        <text x={tx} y={cy - 9} fontSize={9.5} fontWeight={weight} fill={fill} textAnchor={anchor} fontFamily="var(--font-mono)">
+          {text}
+        </text>
+      )
+    }
 
     return (
       <>
         <svg {...svgSize(w, height)} role="group" aria-label="Historical shift in AGI timelines from pre-2020 to 2026">
+          <defs>
+            {!stacked && (
+              <clipPath id={clipId}>
+                <rect x={0} y={0} width={labelW - 6} height={height} />
+              </clipPath>
+            )}
+          </defs>
+
           {ticks.map(t => (
             <g key={t} aria-hidden="true">
-              <line x1={x(t)} x2={x(t)} y1={8} y2={axisY} stroke={C.grid} />
-              <text x={x(t)} y={axisY + 16} fontSize={11} fill={C.ink3} textAnchor="middle" fontFamily="var(--font-mono)">
+              <text x={x(t)} y={24} fontSize={10.5} fill={C.ink3} textAnchor="middle" fontFamily="var(--font-mono)">
+                {t >= 2055 ? '2055+' : t}
+              </text>
+              <line x1={x(t)} x2={x(t)} y1={topAxisY} y2={axisY} stroke={C.grid} />
+              <text x={x(t)} y={axisY + 16} fontSize={10.5} fill={C.ink3} textAnchor="middle" fontFamily="var(--font-mono)">
                 {t >= 2055 ? '2055+' : t}
               </text>
             </g>
           ))}
+          <line x1={x0} x2={x1} y1={topAxisY} y2={topAxisY} stroke={C.rule} />
           <line x1={x0} x2={x1} y1={axisY} y2={axisY} stroke={C.rule} />
 
           {!skipped && (
             <g aria-hidden="true">
-              <line
-                x1={x(userYear)}
-                x2={x(userYear)}
-                y1={6}
-                y2={axisY}
-                stroke={C.accent}
-                strokeWidth={1.5}
-                strokeDasharray="4 3"
-                opacity={0.7}
-              />
-              <text x={x(userYear)} y={12} fontSize={10} fontWeight={700} fill={C.accent} textAnchor="middle" fontFamily="var(--font-mono)">
+              {!stacked && (
+                <line
+                  x1={x(userYear)}
+                  x2={x(userYear)}
+                  y1={topAxisY}
+                  y2={axisY}
+                  stroke={C.accent}
+                  strokeWidth={1.5}
+                  strokeDasharray="4 3"
+                  opacity={0.75}
+                />
+              )}
+              <text
+                x={Math.max(x0 + 36, Math.min(x1 - 36, x(userYear)))}
+                y={11}
+                fontSize={10}
+                fontWeight={700}
+                fill={C.accent}
+                textAnchor="middle"
+                fontFamily="var(--font-mono)"
+              >
                 You ({userLabel})
               </text>
             </g>
@@ -96,12 +149,26 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
                   fill={isActive ? C.grid : 'transparent'}
                   fillOpacity={isActive ? 0.65 : 0}
                 />
-                <text x={4} y={stacked ? top + 15 : cy + 4} fontSize={12} fontWeight={600} fill={C.ink}>
-                  {r.name}
-                  <tspan dx={6} fontSize={10.5} fontWeight={600} fill={lineCol} fontFamily="var(--font-mono)">
-                    {shiftText}
-                  </tspan>
-                </text>
+                {stacked && !skipped && (
+                  <line
+                    x1={x(userYear)}
+                    x2={x(userYear)}
+                    y1={cy - 9}
+                    y2={cy + 9}
+                    stroke={C.accent}
+                    strokeWidth={1.5}
+                    strokeDasharray="3 2"
+                    opacity={0.72}
+                  />
+                )}
+                <g clipPath={!stacked ? `url(#${clipId})` : undefined}>
+                  <text x={4} y={stacked ? top + 15 : cy + 4} fontSize={12} fontWeight={600} fill={C.ink}>
+                    {r.name}
+                    <tspan dx={5} fontSize={10.5} fontWeight={600} fill={lineCol} fontFamily="var(--font-mono)">
+                      {shiftText}
+                    </tspan>
+                  </text>
+                </g>
 
                 {Math.abs(xPre - xCur) > 3 && (
                   <line x1={xPre} x2={xCur} y1={cy} y2={cy} stroke={lineCol} strokeWidth={2.2} />
@@ -111,14 +178,24 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
                 <circle cx={xCur} cy={cy} r={5.8} fill={lineCol} stroke={C.paper} strokeWidth={1} />
 
                 {!stacked && (
-                  <>
-                    <text x={xPre + (xPre >= xCur ? 9 : -9)} y={cy + 3.5} fontSize={10} fill={C.ink3} textAnchor={xPre >= xCur ? 'start' : 'end'} fontFamily="var(--font-mono)">
-                      {r.pre2020.made_label}
+                  absYrs < 0.5 ? (
+                    <text
+                      x={x1 - xCur < 75 ? xCur - 10 : xCur + 10}
+                      y={cy + 3.5}
+                      fontSize={10}
+                      fontWeight={500}
+                      fill={C.ink3}
+                      textAnchor={x1 - xCur < 75 ? 'end' : 'start'}
+                      fontFamily="var(--font-mono)"
+                    >
+                      {r.pre2020.made_label} → {r.current.made_label}
                     </text>
-                    <text x={xCur + (xCur <= xPre ? -9 : 9)} y={cy + 3.5} fontSize={10} fontWeight={600} fill={lineCol} textAnchor={xCur <= xPre ? 'end' : 'start'} fontFamily="var(--font-mono)">
-                      {r.current.made_label}
-                    </text>
-                  </>
+                  ) : (
+                    <>
+                      {placeEndpointLabel(xPre, xCur, r.pre2020.made_label, C.ink3, 500, cy)}
+                      {placeEndpointLabel(xCur, xPre, r.current.made_label, lineCol, 600, cy)}
+                    </>
+                  )
                 )}
               </g>
             )
@@ -172,6 +249,7 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
           <>
             <LegendItem color={C.ink2} hollow label="Pre-2020 baseline" />
             <LegendItem color={C.accent} label="Moved earlier (2024–2026)" />
+            <LegendItem color={C.vendor} label="Moved later" />
             <LegendItem color={C.ink3} label="Held steady" />
             {!skipped && <LegendItem color={C.accent} shape="line" dashed label="Your prediction" />}
           </>

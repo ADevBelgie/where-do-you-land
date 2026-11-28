@@ -1,0 +1,90 @@
+{
+  "id": "claude-sonnet-5",
+  "name": "Claude Sonnet 5",
+  "provider": "anthropic",
+  "tier": "mid",
+  "cutoff_date": "2026-01",
+  "cutoff_label": "Jan 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-28",
+  "temperature": null,
+  "provenance_tag": "Model-elicited",
+  "n_runs": 4,
+  "median_year": 2040,
+  "early_10_median": 2029.5,
+  "late_90_median": 2065,
+  "min_year": 2040,
+  "max_year": 2042,
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2040,
+      "early_10_year": 2030,
+      "late_90_year": 2060,
+      "rationale": "Requires broad robust superhuman generality and judgment across all cognitive domains, far beyond current narrow AI progress trends."
+    },
+    {
+      "trial": 2,
+      "median_year": 2040,
+      "early_10_year": 2029,
+      "late_90_year": 2065,
+      "rationale": "Reliably outperforming all humans across virtually all cognitive domains requires breakthroughs beyond current LLM scaling, implying substantial but uncertain timelines."
+    },
+    {
+      "trial": 3,
+      "median_year": 2042,
+      "early_10_year": 2031,
+      "late_90_year": 2065,
+      "rationale": "Requires broad superhuman reliability across all cognitive domains, far beyond current narrow AI progress, implying substantial but uncertain timelines."
+    },
+    {
+      "trial": 4,
+      "median_year": 2040,
+      "early_10_year": 2029,
+      "late_90_year": 2065,
+      "rationale": "Requires broad reliable superiority across messy real-world cognitive tasks, far beyond current narrow benchmark gains, implying decades of compounding progress."
+    }
+  ],
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": null,
+    "n_runs": 4,
+    "median_year": 2033.5,
+    "early_10_median": 2029,
+    "late_90_median": 2045,
+    "min_year": 2032,
+    "max_year": 2034,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2034,
+        "early_10_year": 2029,
+        "late_90_year": 2048,
+        "rationale": "Benchmark gains are stunning but real-world reliability (RLI 21%, net speedups ~1.1-1.4x, no continual learning) shows generality gap persists, so no major shift."
+      },
+      {
+        "trial": 2,
+        "median_year": 2034,
+        "early_10_year": 2029,
+        "late_90_year": 2048,
+        "rationale": "Benchmark gains are rapid but real-world reliability (RLI, GDPval net speedups) remains far from uniform human-level substitution."
+      },
+      {
+        "trial": 3,
+        "median_year": 2032,
+        "early_10_year": 2029,
+        "late_90_year": 2042,
+        "rationale": "Benchmark saturation continues rapidly, but persistent real-world reliability gaps (RLI 21%, gaming, review-adjusted speedups) delay full reliable human-level generality."
+      },
+      {
+        "trial": 4,
+        "median_year": 2033,
+        "early_10_year": 2029,
+        "late_90_year": 2042,
+        "rationale": "Benchmark saturation accelerates but RLI failures and modest net real-world speedups show generalization/reliability gaps still dominate broad deployment."
+      }
+    ],
+    "delta_median_years": -6.5
+  }
+}

@@ -50,5 +50,48 @@
       "late_90_year": 2045,
       "rationale": "Rapid LLM progress suggests possible near-term breakthroughs, but reliably outperforming all humans on messy open-ended judgment likely requires several more architectural or scaling advances."
     }
-  ]
+  ],
+  "tier": "frontier",
+  "briefed": {
+    "briefing_version": "2026-11-27-balanced-v1",
+    "queried_at": "2026-11-28",
+    "temperature": 0.7,
+    "n_runs": 4,
+    "median_year": 2030,
+    "early_10_median": 2028,
+    "late_90_median": 2038,
+    "min_year": 2029,
+    "max_year": 2030,
+    "runs": [
+      {
+        "trial": 1,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2038,
+        "rationale": "Dramatic benchmark gains and formal math breakthroughs pull earlier, but 78.75% freelance failure rate and minimal macro productivity gains indicate persistent real-world deployment gaps requiring several more years."
+      },
+      {
+        "trial": 2,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2038,
+        "rationale": "Benchmark gains are dramatic but 78.75% real-world task failure and minimal macro productivity lift show deployment bottlenecks persist, warranting modest acceleration from prior estimates."
+      },
+      {
+        "trial": 3,
+        "median_year": 2030,
+        "early_10_year": 2028,
+        "late_90_year": 2038,
+        "rationale": "Benchmark acceleration and R&D speedups pull estimates earlier, but 78.75% real-task failure, eval gaming, and minimal macro productivity gains warrant significant caution against aggressive timelines."
+      },
+      {
+        "trial": 4,
+        "median_year": 2029,
+        "early_10_year": 2027,
+        "late_90_year": 2035,
+        "rationale": "Benchmark gains and R&D speedups are striking, but 78.75% freelance failure, eval gaming, and negligible macro productivity suggest real-world reliability gaps persist, warranting modest acceleration."
+      }
+    ],
+    "delta_median_years": -2
+  }
 }

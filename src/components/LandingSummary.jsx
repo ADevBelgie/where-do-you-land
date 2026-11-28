@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { formatTimelineValue } from '../lib/dates.js'
-import { SCOPES } from '../lib/provenance.js'
+import { DATA_AS_OF_LABEL, formatTimelineValue } from '../lib/dates.js'
+import { SCOPES, providerName } from '../lib/provenance.js'
 
 function medianOf(nums) {
   const sorted = [...nums].sort((a, b) => a - b)
@@ -16,9 +16,13 @@ function fmtYear(y) {
 export default function LandingSummary({ userYear, userRange, skipped, people, models, onEdit }) {
   const [copied, setCopied] = useState(false)
 
-  const humanYears = people.map(p => p.current.year)
-  const humanMedian = medianOf(humanYears)
-  const modelMedian = medianOf(models.map(m => m.median_year))
+  const externalPeople = people.filter(p => p.group !== 'author')
+  const humanMedian = medianOf(externalPeople.map(p => p.current.year))
+  const cogMedian = medianOf(externalPeople.filter(p => p.scope !== 'full_agi_embodied').map(p => p.current.year))
+  const modelBlindMedian = medianOf(models.map(m => m.median_year))
+  const briefedModels = models.filter(m => Boolean(m.briefed))
+  const modelBriefedMedian = briefedModels.length ? medianOf(briefedModels.map(m => m.briefed.median_year)) : null
+  const labNames = [...new Set(models.map(m => providerName(m.provider)))].join(' & ')
 
   let closest = people[0]
   let minDiff = Infinity
@@ -57,7 +61,7 @@ export default function LandingSummary({ userYear, userRange, skipped, people, m
         <div>
           <span className="section__num" aria-hidden="true">01</span>
           <h2 id="placement-heading" className="section__title" style={{ margin: 0 }}>
-            {skipped ? '27 November 2026 Landscape' : 'Where you land'}
+            {skipped ? `${DATA_AS_OF_LABEL} Landscape` : 'Where you land'}
           </h2>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -82,27 +86,34 @@ export default function LandingSummary({ userYear, userRange, skipped, people, m
                 <>Range: <strong>{formatTimelineValue(userRange.low)} – {formatTimelineValue(userRange.high)}</strong><br /></>
               )}
               {userYear < humanMedian - 0.5
-                ? `${(humanMedian - userYear).toFixed(1)} yrs earlier than the human/market median.`
+                ? `${(humanMedian - userYear).toFixed(1)} yrs earlier than the external median.`
                 : userYear > humanMedian + 0.5
-                  ? `${(userYear - humanMedian).toFixed(1)} yrs later than the human/market median.`
-                  : 'Right on the current human/market median.'}
+                  ? `${(userYear - humanMedian).toFixed(1)} yrs later than the external median.`
+                  : 'Right on the external human/market median.'}
             </p>
           </div>
         )}
 
         <div className="stat-card stat-card--muted">
-          <p className="stat-card__kicker">2026 Human &amp; Market Median</p>
+          <p className="stat-card__kicker">Human &amp; Market Median</p>
           <p className="stat-card__value">{fmtYear(humanMedian)}</p>
           <p className="stat-card__detail">
-            Across {people.length} tracked experts, labs, and prediction markets (spanning 2026–2050+).
+            Across {externalPeople.length} external experts &amp; markets (disembodied/SAR subset: {fmtYear(cogMedian)}).
           </p>
         </div>
 
         <div className="stat-card stat-card--muted">
           <p className="stat-card__kicker">AI Models Median</p>
-          <p className="stat-card__value">{fmtYear(modelMedian)}</p>
+          <p className="stat-card__value">
+            {fmtYear(modelBlindMedian)}
+            {modelBriefedMedian != null && (
+              <span style={{ color: 'var(--accent-ink)', fontSize: '1.18rem', fontWeight: 500 }}>
+                {' '}→ {fmtYear(modelBriefedMedian)}
+              </span>
+            )}
+          </p>
           <p className="stat-card__detail">
-            Across {models.length} Claude &amp; Gemini models queried cutoff-only on 27 Nov 2026 (N=4–5 trials each).
+            {models.length} {labNames} models: cutoff-only ({fmtYear(modelBlindMedian)}) vs. Nov 2026 context ({fmtYear(modelBriefedMedian ?? modelBlindMedian)}).
           </p>
         </div>
 

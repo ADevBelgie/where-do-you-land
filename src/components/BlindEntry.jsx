@@ -14,14 +14,23 @@ const QUICK_YEARS = [
   { value: 2050, label: '2050+', match: y => y >= 2050 },
 ]
 
+const SLIDER_TICKS = [
+  { label: 'Jan 2027', idx: 0, align: 'start' },
+  { label: '2028', idx: nearestStopIndex(2028), align: 'mid' },
+  { label: '2035', idx: nearestStopIndex(2035), align: 'mid' },
+  { label: '2043', idx: nearestStopIndex(2043), align: 'mid' },
+  { label: '2050+', idx: TIMELINE_STOPS.length - 1, align: 'end' },
+]
+
 export default function BlindEntry({ year, setYear, range, setRange, onReveal, onSkip }) {
   const stopIdx = nearestStopIndex(year)
   const displayValue = formatTimelineValue(year)
   const is2027 = year < 2028
   const selectedMonthIdx = is2027 ? Math.max(0, Math.min(11, Math.round((year - 2027) * 12))) : 5
+  const maxStop = TIMELINE_STOPS.length - 1
 
   const applyStop = nextIdx => {
-    const clamped = Math.max(0, Math.min(TIMELINE_STOPS.length - 1, nextIdx))
+    const clamped = Math.max(0, Math.min(maxStop, nextIdx))
     const nextVal = TIMELINE_STOPS[clamped].value
     setYear(nextVal)
     if (range.enabled) {
@@ -49,7 +58,7 @@ export default function BlindEntry({ year, setYear, range, setRange, onReveal, o
       setRange(prev => ({ ...prev, enabled: false }))
     } else {
       const lowIdx = Math.max(0, stopIdx - (is2027 ? 3 : 2))
-      const highIdx = Math.min(TIMELINE_STOPS.length - 1, stopIdx + (is2027 ? 6 : 4))
+      const highIdx = Math.min(maxStop, stopIdx + (is2027 ? 6 : 4))
       setRange({
         enabled: true,
         low: TIMELINE_STOPS[lowIdx].value,
@@ -69,10 +78,10 @@ export default function BlindEntry({ year, setYear, range, setRange, onReveal, o
         <article className="blind-card">
           <p className="blind-card__kicker">Your Prediction · Computer-Based Cognitive Superiority</p>
           <h2 id="blind-heading" className="blind-card__title">
-            When will AI reliably outperform the best humans at almost all computer-based intellectual work?
+            When will AI reliably outperform every human across virtually all computer-based intellectual work?
           </h2>
           <p className="blind-card__def">
-            Think software engineering, scientific research, writing, strategy, and messy open-ended judgment—excluding physical robotics. Pick a month in 2027 or a year from 2028 to 2050+.
+            Software engineering, scientific research, writing, strategy, and messy open-ended judgment—excluding physical robotics. Pick a month in 2027 or a year from 2028 to 2050+.
           </p>
 
           <div className="year-picker">
@@ -86,7 +95,7 @@ export default function BlindEntry({ year, setYear, range, setRange, onReveal, o
               >
                 −
               </button>
-              <div className="year-big" aria-live="polite" style={is2027 ? { fontSize: 'clamp(2.3rem, 6.5vw, 3.3rem)' } : undefined}>
+              <div className="year-big" aria-live="polite" style={is2027 ? { fontSize: 'clamp(2.3rem, 6.2vw, 3.2rem)' } : undefined}>
                 {displayValue}
               </div>
               <button
@@ -94,7 +103,7 @@ export default function BlindEntry({ year, setYear, range, setRange, onReveal, o
                 className="stepper-btn"
                 aria-label="Later by one step"
                 onClick={() => applyStop(stopIdx + 1)}
-                disabled={stopIdx >= TIMELINE_STOPS.length - 1}
+                disabled={stopIdx >= maxStop}
               >
                 +
               </button>
@@ -105,17 +114,21 @@ export default function BlindEntry({ year, setYear, range, setRange, onReveal, o
               <input
                 type="range"
                 min={0}
-                max={TIMELINE_STOPS.length - 1}
+                max={maxStop}
                 step={1}
                 value={stopIdx}
                 onChange={e => applyStop(Number(e.target.value))}
               />
               <div className="slider-ticks" aria-hidden="true">
-                <span>Jan 2027</span>
-                <span>2028</span>
-                <span>2035</span>
-                <span>2043</span>
-                <span>2050+</span>
+                {SLIDER_TICKS.map(t => (
+                  <span
+                    key={t.label}
+                    className={`slider-tick${t.align === 'start' ? ' slider-tick--start' : t.align === 'end' ? ' slider-tick--end' : ''}`}
+                    style={{ left: `${(t.idx / maxStop) * 100}%` }}
+                  >
+                    {t.label}
+                  </span>
+                ))}
               </div>
             </label>
 

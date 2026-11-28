@@ -27,12 +27,35 @@ export const TAGS = {
   'Model-elicited': {
     key: 'model',
     label: 'Model-elicited',
-    blurb: 'Cutoff-only forecast elicited on 27 Nov 2026 across 4–5 independent API runs.',
+    blurb: 'Standardized forecast elicited across 4–5 independent API runs (blind cutoff-only and balanced Nov 2026 briefing).',
   },
 }
 
 export function tagKey(tag) {
   return TAGS[tag]?.key ?? 'estimate'
+}
+
+export const PROVIDERS = {
+  gemini: { id: 'gemini', name: 'Google', family: 'Gemini', cssVar: 'var(--provider-google)' },
+  anthropic: { id: 'anthropic', name: 'Anthropic', family: 'Claude', cssVar: 'var(--provider-anthropic)' },
+  openai: { id: 'openai', name: 'OpenAI', family: 'GPT', cssVar: 'var(--provider-openai)' },
+  xai: { id: 'xai', name: 'xAI', family: 'Grok', cssVar: 'var(--provider-xai)' },
+  deepseek: { id: 'deepseek', name: 'DeepSeek', family: 'DeepSeek', cssVar: 'var(--tag-market)' },
+  meta: { id: 'meta', name: 'Meta', family: 'Llama', cssVar: 'var(--tag-estimate)' },
+}
+
+export function providerName(id) {
+  return PROVIDERS[id]?.name ?? id
+}
+
+export function providerColor(id) {
+  return PROVIDERS[id]?.cssVar ?? 'var(--tag-model)'
+}
+
+export const TIERS = {
+  frontier: { label: 'Frontier / Flagship', short: 'Frontier', shape: 'circle' },
+  mid: { label: 'Mid / Workhorse', short: 'Mid', shape: 'diamond' },
+  lite: { label: 'Lite / Fast', short: 'Lite', shape: 'square' },
 }
 
 export const SCOPES = {
@@ -102,5 +125,5 @@ export const GROUP_LABELS = {
   researchers: 'Independent Researchers',
   collectives_markets: 'Collectives & Prediction Markets',
   author: 'Session Author',
-  models: 'AI Models (27 Nov 2026)',
+  models: 'AI Models Summary',
 }
