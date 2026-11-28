@@ -1,0 +1,54 @@
+{
+  "id": "claude-opus-5-5",
+  "name": "Claude Opus 5.5",
+  "provider": "anthropic",
+  "cutoff_date": "2026-06",
+  "cutoff_label": "Jun 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2034,
+  "early_10_median": 2028,
+  "late_90_median": 2060,
+  "min_year": 2034,
+  "max_year": 2034,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2060,
+      "rationale": "Rapid scaling and agentic progress suggest strong capabilities soon, but beating every top expert at messy open-ended judgment adds substantial uncertainty and possible delays."
+    },
+    {
+      "trial": 2,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2060,
+      "rationale": "Rapid scaling and agentic progress suggest early possibilities, but beating every top expert at messy open-ended judgment and research adds substantial uncertainty and long tails."
+    },
+    {
+      "trial": 3,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid scaling and agentic progress suggest near-term feasibility, but beating every top expert reliably on open-ended judgment adds substantial uncertainty and possible delays."
+    },
+    {
+      "trial": 4,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2060,
+      "rationale": "Rapid scaling and agentic progress suggest a near-term chance, but surpassing every top human expert in open-ended judgment and research leaves substantial uncertainty."
+    },
+    {
+      "trial": 5,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid scaling and agentic progress suggest strong near-term gains, but beating every top expert at messy open-ended judgment is a much higher bar, so uncertainty is wide."
+    }
+  ]
+}

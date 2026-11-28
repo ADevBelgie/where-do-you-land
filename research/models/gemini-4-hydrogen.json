@@ -1,0 +1,54 @@
+{
+  "id": "gemini-4-hydrogen",
+  "name": "Gemini 4 Hydrogen",
+  "provider": "gemini",
+  "cutoff_date": "2026-03",
+  "cutoff_label": "Mar 2026",
+  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2040,
+  "early_10_median": 2031,
+  "late_90_median": 2065,
+  "min_year": 2037,
+  "max_year": 2042,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2037,
+      "early_10_year": 2029,
+      "late_90_year": 2065,
+      "rationale": "Rapid progress in reasoning models makes a 2030s median plausible, though outperforming top humans in messy open-ended judgment and scientific research carries substantial tail uncertainty."
+    },
+    {
+      "trial": 2,
+      "median_year": 2040,
+      "early_10_year": 2031,
+      "late_90_year": 2065,
+      "rationale": "Rapid reasoning and coding advances suggest plausible progress within two decades, though outperforming top human experts in messy, slow-feedback scientific and strategic judgment remains deeply uncertain."
+    },
+    {
+      "trial": 3,
+      "median_year": 2042,
+      "early_10_year": 2032,
+      "late_90_year": 2075,
+      "rationale": "Rapid progress in reasoning and coding drives near-term optimism, while mastering messy open-ended judgment beyond every human remains a steep algorithmic and reliability challenge."
+    },
+    {
+      "trial": 4,
+      "median_year": 2042,
+      "early_10_year": 2031,
+      "late_90_year": 2075,
+      "rationale": "Rapid progress in scaling and reasoning models drives early probability, while deep bottlenecks in scientific creativity and messy real-world judgment justify a wide tail."
+    },
+    {
+      "trial": 5,
+      "median_year": 2038,
+      "early_10_year": 2030,
+      "late_90_year": 2065,
+      "rationale": "Rapid gains in reasoning and coding suggest strong near-term progress, though reliably surpassing top human experts in messy, long-horizon judgment likely requires further architectural breakthroughs."
+    }
+  ]
+}

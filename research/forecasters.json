@@ -227,7 +227,7 @@
       "updated_post_nov20": false,
       "provenance_tag": "Vendor-reported",
       "source_ids": ["altman-chen-pachocki-nov26", "already-past-us-2026-11"],
-      "notes": "Altman projected touching internal AGI by end of 2026; Chen noted internal systems ~80% there."
+      "notes": "Altman projected internal AGI by end of 2026 in an Aug 2026 TIME interview; Chen's ~80% internal systems remark is secondary-reported and unverified at a primary OpenAI URL."
     },
     {
       "id": "jakub_pachocki",
@@ -259,7 +259,7 @@
       "updated_post_nov20": false,
       "provenance_tag": "Vendor-reported",
       "source_ids": ["amodei-2026", "anthropic-s1-nov26"],
-      "notes": "Backed by >90% AI codebase and Nov 2 S-1/A warning that Anthropic may imminently meet its 2x AI R&D threshold."
+      "notes": "Backed by >90% AI codebase, Nov 2 S-1/A1 imminence warning, and Nov 10 S-1/A2 formal determination that Anthropic met its RSP AI R&D threshold based on projected capabilities."
     },
     {
       "id": "shane_legg",
@@ -275,7 +275,7 @@
       "updated_post_nov20": true,
       "provenance_tag": "Vendor-reported",
       "source_ids": ["deepmind-legg-hassabis-nov26"],
-      "notes": "Reaffirmed >50% probability before 2028 in late Nov 2026."
+      "notes": "Reaffirmed >50% (~65%) Minimal AGI probability before 2028 in late Nov 2026."
     },
     {
       "id": "demis_hassabis",

@@ -1,0 +1,54 @@
+{
+  "id": "gemini-3.1-flash-lite",
+  "name": "Gemini 3.1 Flash-Lite",
+  "provider": "gemini",
+  "cutoff_date": "2025-01",
+  "cutoff_label": "Jan 2025",
+  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2038,
+  "early_10_median": 2029,
+  "late_90_median": 2055,
+  "min_year": 2038,
+  "max_year": 2042,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2038,
+      "early_10_year": 2029,
+      "late_90_year": 2055,
+      "rationale": "Rapid scaling of compute and algorithmic efficiency suggests human-level performance in digital cognitive tasks is achievable within a few decades despite remaining uncertainties in reasoning and generalization."
+    },
+    {
+      "trial": 2,
+      "median_year": 2038,
+      "early_10_year": 2029,
+      "late_90_year": 2055,
+      "rationale": "Rapid progress in scaling and algorithmic efficiency suggests human-level performance in digital domains is achievable within several decades despite persistent challenges in reliable complex reasoning."
+    },
+    {
+      "trial": 3,
+      "median_year": 2038,
+      "early_10_year": 2029,
+      "late_90_year": 2055,
+      "rationale": "Rapid advancements in algorithmic efficiency and reasoning capabilities suggest human-level performance across digital domains is likely within the next two decades."
+    },
+    {
+      "trial": 4,
+      "median_year": 2042,
+      "early_10_year": 2030,
+      "late_90_year": 2065,
+      "rationale": "Rapid advancements in reasoning and generalization suggest human-level performance is achievable within several decades, though significant hurdles in reliability and complex creative judgment remain."
+    },
+    {
+      "trial": 5,
+      "median_year": 2040,
+      "early_10_year": 2030,
+      "late_90_year": 2060,
+      "rationale": "Rapid progress in LLM reasoning capabilities suggests human-level performance across intellectual domains is plausible within two to four decades as bottlenecks in data and compute are addressed."
+    }
+  ]
+}

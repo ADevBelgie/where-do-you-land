@@ -1,0 +1,54 @@
+{
+  "id": "gemini-3.5-flash-lite",
+  "name": "Gemini 3.5 Flash-Lite",
+  "provider": "gemini",
+  "cutoff_date": "2025-01",
+  "cutoff_label": "Jan 2025",
+  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2045,
+  "early_10_median": 2030,
+  "late_90_median": 2070,
+  "min_year": 2045,
+  "max_year": 2045,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2045,
+      "early_10_year": 2030,
+      "late_90_year": 2070,
+      "rationale": "Rapid algorithmic progress suggests high-level machine intelligence across most cognitive domains is plausible within decades, though hardware and safety bottlenecks remain highly uncertain."
+    },
+    {
+      "trial": 2,
+      "median_year": 2045,
+      "early_10_year": 2030,
+      "late_90_year": 2075,
+      "rationale": "Rapid algorithmic advances and scaling trends suggest general intellectual parity is plausible within coming decades, though software and hardware bottlenecks introduce substantial uncertainty."
+    },
+    {
+      "trial": 3,
+      "median_year": 2045,
+      "early_10_year": 2030,
+      "late_90_year": 2070,
+      "rationale": "Progress in algorithmic efficiency and hardware scaling suggests transformative AI capabilities may emerge within the coming decades, though profound scientific and technical bottlenecks remain."
+    },
+    {
+      "trial": 4,
+      "median_year": 2045,
+      "early_10_year": 2032,
+      "late_90_year": 2075,
+      "rationale": "Rapid algorithmic progress and scaling suggest broad human-level intellectual automation is likely within the coming decades, though open-ended judgment remains challenging."
+    },
+    {
+      "trial": 5,
+      "median_year": 2045,
+      "early_10_year": 2032,
+      "late_90_year": 2070,
+      "rationale": "Rapid algorithmic progress and hardware scaling suggest generalized AI proficiency in intellectual tasks within the coming decades, though open-ended judgment remains challenging."
+    }
+  ]
+}

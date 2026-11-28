@@ -1,0 +1,54 @@
+{
+  "id": "claude-sonnet-4-5-20250929",
+  "name": "Claude Sonnet 4.5",
+  "provider": "anthropic",
+  "cutoff_date": "2025-07",
+  "cutoff_label": "Jul 2025",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2035,
+  "early_10_median": 2028,
+  "late_90_median": 2055,
+  "min_year": 2035,
+  "max_year": 2037,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Current rapid progress in LLMs and multimodal systems suggests transformative AI within decades, though significant uncertainties remain in achieving reliable superhuman performance broadly."
+    },
+    {
+      "trial": 2,
+      "median_year": 2037,
+      "early_10_year": 2029,
+      "late_90_year": 2055,
+      "rationale": "Current rapid progress in LLMs suggests transformative capabilities emerging within decades, though significant algorithmic breakthroughs and scaling may still be required."
+    },
+    {
+      "trial": 3,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Current progress suggests rapid capability gains, but reliably outperforming all humans across virtually all intellectual domains requires substantial additional breakthroughs."
+    },
+    {
+      "trial": 4,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Current rapid progress in LLMs shows scaling and algorithmic improvements approaching human-level performance, though reliability and generalization across all domains remains uncertain."
+    },
+    {
+      "trial": 5,
+      "median_year": 2035,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Current rapid progress in LLMs suggests transformative AI within decades, though significant uncertainties remain around scaling limits and algorithmic breakthroughs needed."
+    }
+  ]
+}

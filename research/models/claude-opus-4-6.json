@@ -1,0 +1,54 @@
+{
+  "id": "claude-opus-4-6",
+  "name": "Claude Opus 4.6",
+  "provider": "anthropic",
+  "cutoff_date": "2025-05",
+  "cutoff_label": "May 2025",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2032,
+  "early_10_median": 2027,
+  "late_90_median": 2042,
+  "min_year": 2032,
+  "max_year": 2032,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2042,
+      "rationale": "Rapid LLM progress suggests human-level computer-based intellectual work is plausible within a decade, but reliably outperforming every human across all domains requires further breakthroughs."
+    },
+    {
+      "trial": 2,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2042,
+      "rationale": "Rapid LLM progress suggests human-level computer-based work is plausible by early 2030s, but reliably outperforming every human across all domains requires additional breakthroughs."
+    },
+    {
+      "trial": 3,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2042,
+      "rationale": "Rapid LLM progress suggests human-level computer-based intellectual work within a decade, but reliably outperforming every human across all domains requires additional breakthroughs and verification."
+    },
+    {
+      "trial": 4,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2042,
+      "rationale": "Rapid LLM progress suggests human-level computer-based intellectual work is plausible by early 2030s, but reliably outperforming every human across all domains adds significant uncertainty."
+    },
+    {
+      "trial": 5,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2042,
+      "rationale": "Rapid LLM progress suggests human-level computer-based work is plausible within a decade, but reliably surpassing all humans on messy open-ended tasks adds significant uncertainty."
+    }
+  ]
+}

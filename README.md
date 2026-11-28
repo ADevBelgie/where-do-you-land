@@ -1,30 +1,28 @@
 # Where Do You Land?
 
-An interactive prediction-placement site and source-verified briefing built from a live **27 November 2026** forecasting debate between **Arthur** and **Gemini 4 Neon** (plus an independent critic review).
+An interactive prediction-placement site built around a **27 November 2026** empirical baseline.
 
-Visitors make **2–3 blind AI timeline predictions** first—before seeing any crowd averages, market odds, or lab CEO quotes—and then see where they land alongside Arthur, Gemini 4 Neon (Initial vs. Critic Revision), superforecasting collectives (*AI 2027*), prediction markets, frontier lab insiders, and independent researchers.
-
-## Repository Status
-
-- **Phase 1 (Complete — 27 Nov 2026):** Source documentation, timestamped conversation record, structured forecaster dataset, and project proposal.
-- **Phase 2 (Next):** Scaffold the static/pre-rendered Vite + React + D3 site following the sibling architecture in `../already-past-us` (editorial typography, provenance tags on every number, blind-entry prediction flow, and live signpost tracking).
+Visitors answer **one plain-English, single-year question blind** before seeing any external forecasts—and then immediately see where they land alongside:
+- **21 tracked forecasters, labs, collectives, and prediction markets** organized cleanly by **when each prediction was made** (plus exact milestone scope tags),
+- **11 pre-2020 → 2026 historical shifts** showing how much pioneers (Hassabis, Hinton, Bengio, Altman, Chollet, Metaculus) moved vs. anchors who held steady (Kurzweil, Legg, Brooks),
+- **13 standardized AI model elicitations** (Claude & Gemini families queried with an identical cutoff-only prompt across N=4–5 trials each, tagged with official training cutoffs).
 
 ## Repository Layout
 
 | Path | Description |
 |---|---|
-| [PROPOSAL.md](PROPOSAL.md) | Site concept, the 3 blind visitor predictions, comparison UX, and near-term signposts |
-| [research/README.md](research/README.md) | Provenance taxonomy, URL verification policy, and data file guide |
-| [research/conversation-record.md](research/conversation-record.md) | Full timestamped documentary record of the 27 Nov 2026 session |
-| [research/forecasters.json](research/forecasters.json) | Structured dataset of 22 forecasters, markets, and participants with scope tags |
-| [research/sources.csv](research/sources.csv) | Master source ledger linking claims and numbers to provenance tags |
+| `research/people/*.md` | Individual Markdown + YAML source files for all 21 tracked people, collectives, and prediction markets (with pre-2020 & 2026 quotes and verified primary URLs) |
+| `research/models/*.json` | Standardized N=4–5 trial JSON outputs for each tested LLM, plus `PROTOCOL.md` |
+| `scripts/elicit-models.mjs` | Reproducible multi-provider LLM elicitation harness (Anthropic, Google Gemini, OpenAI, xAI) |
+| `scripts/build-data.mjs` | Validates all person & model files and compiles `src/data/site-data.json` |
+| `src/` | Vite + React + D3 editorial site (`BlindEntry`, `LandingSummary`, `TimelineSpectrum`, `ShiftDumbbell`, `ModelElicitation`, `SourceDirectory`) |
 
-## Provenance Tags
+## Commands
 
-Every claim, benchmark, and timeline on the site carries one of five provenance tags:
-
-- **Conversation-recorded** — Timestamped statements, probability buckets, and model outputs recorded directly in the 27 Nov 2026 session (`research/conversation-record.md`).
-- **Verified** — Independently measured or checked by a third-party group, formal proof kernel (Lean FRO / Mathlib), peer-reviewed study, or independent preprint.
-- **Vendor-reported** — Claimed by an AI lab, staff member, system card, IPO filing, or company blog without independent external verification.
-- **Estimate** — Modelled forecast or projection by a named forecasting team, evaluator, or researcher (e.g., *AI 2027*, METR private audit, Metaculus).
-- **Market** — Live real-money or play-money prediction contract price (Kalshi, Polymarket, Manifold).
+```bash
+npm install
+npm run dev      # builds site data + starts Vite on http://localhost:5182
+npm run check    # validates all research/people/*.md & research/models/*.json
+npm run build    # check + production build in dist/
+npm run elicit   # re-run standardized LLM elicitation via configured API keys
+```

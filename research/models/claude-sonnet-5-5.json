@@ -1,0 +1,54 @@
+{
+  "id": "claude-sonnet-5-5",
+  "name": "Claude Sonnet 5.5",
+  "provider": "anthropic",
+  "cutoff_date": "2026-06",
+  "cutoff_label": "Jun 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2032,
+  "early_10_median": 2027,
+  "late_90_median": 2050,
+  "min_year": 2031,
+  "max_year": 2032,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid gains in reasoning, coding, and agentic ability suggest fast progress, but reliability, long-horizon autonomy, and messy open-ended judgment may delay surpassing every human across the board."
+    },
+    {
+      "trial": 2,
+      "median_year": 2031,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid gains in reasoning, coding, and agentic capability suggest this is plausible within a decade, but reliability, long-horizon judgment, and compute or data limits create wide uncertainty."
+    },
+    {
+      "trial": 3,
+      "median_year": 2031,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid gains in reasoning, coding, and agentic abilities suggest strong progress, but reliability, long-horizon judgment, and the 'every human' bar imply a tail of substantial uncertainty."
+    },
+    {
+      "trial": 4,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid gains in reasoning, coding, and agentic capabilities suggest this is plausible within a decade, but reliability, messy open-ended judgment, and possible scaling or deployment bottlenecks leave a long tail."
+    },
+    {
+      "trial": 5,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid gains in reasoning, coding, and agentic capabilities suggest broad superhuman cognitive work within about a decade, but reliability, messy judgment, and possible bottlenecks create a long tail."
+    }
+  ]
+}

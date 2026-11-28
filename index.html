@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where Do You Land? — Blind AI Timeline Placement</title>
+    <meta
+      name="description"
+      content="Pick a single year for when AI surpasses humans at computer-based work—then see where you land against human experts (and how much they moved since before 2020), prediction markets, and standardized AI models. Baseline 27 November 2026."
+    />
+    <meta name="author" content="Arthur Devresse" />
+    <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        var t = localStorage.getItem('wdyl-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript">
+        This interactive prediction-placement tool requires JavaScript. You can read the underlying source data in
+        <a href="/data/forecasters.json">forecasters.json</a> and <a href="/data/sources.csv">sources.csv</a>.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

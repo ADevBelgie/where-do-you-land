@@ -1,0 +1,54 @@
+{
+  "id": "claude-haiku-4-5-20251001",
+  "name": "Claude Haiku 4.5",
+  "provider": "anthropic",
+  "cutoff_date": "2025-07",
+  "cutoff_label": "Jul 2025",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2032,
+  "early_10_median": 2027,
+  "late_90_median": 2045,
+  "min_year": 2032,
+  "max_year": 2032,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2032,
+      "early_10_year": 2026,
+      "late_90_year": 2042,
+      "rationale": "Current trajectory suggests rapid capability gains, but reliable superhuman performance across messy judgment domains remains uncertain."
+    },
+    {
+      "trial": 2,
+      "median_year": 2032,
+      "early_10_year": 2026,
+      "late_90_year": 2045,
+      "rationale": "Rapid scaling trends and capability gains suggest plausible achievement within decade, but substantial uncertainties remain around alignment, deployment, and benchmark reliability."
+    },
+    {
+      "trial": 3,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Rapid scaling trends suggest capability convergence within a decade, but deployment and reliability uncertainties warrant extended tail risk."
+    },
+    {
+      "trial": 4,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2040,
+      "rationale": "Current trajectory suggests 5-8 years to near-human parity across domains, with uncertainty around generalization and reliability thresholds."
+    },
+    {
+      "trial": 5,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Current trajectory shows rapid capability gains; major uncertainties around scaling laws, alignment, and deployment timelines."
+    }
+  ]
+}

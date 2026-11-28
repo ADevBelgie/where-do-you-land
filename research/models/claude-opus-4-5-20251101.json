@@ -1,0 +1,54 @@
+{
+  "id": "claude-opus-4-5-20251101",
+  "name": "Claude Opus 4.5",
+  "provider": "anthropic",
+  "cutoff_date": "2025-08",
+  "cutoff_label": "Aug 2025",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2032,
+  "early_10_median": 2027,
+  "late_90_median": 2045,
+  "min_year": 2032,
+  "max_year": 2032,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Rapid LLM progress suggests transformative AI within a decade, but reliably outperforming all humans on messy judgment tasks requires substantial additional breakthroughs."
+    },
+    {
+      "trial": 2,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Rapid LLM progress suggests transformative AI within a decade, but reliably outperforming all humans on messy judgment requires breakthroughs beyond current scaling trends."
+    },
+    {
+      "trial": 3,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Rapid LLM progress suggests transformative AI within a decade, but reliably outperforming all humans on messy judgment requires breakthroughs beyond current scaling trends."
+    },
+    {
+      "trial": 4,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Rapid LLM progress suggests transformative AI within a decade, but reliably outperforming all humans on messy judgment requires breakthroughs beyond current scaling trends."
+    },
+    {
+      "trial": 5,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2045,
+      "rationale": "Rapid LLM progress suggests possible near-term breakthroughs, but reliably outperforming all humans on messy open-ended judgment likely requires several more architectural or scaling advances."
+    }
+  ]
+}

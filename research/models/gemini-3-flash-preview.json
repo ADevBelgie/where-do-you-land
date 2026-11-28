@@ -1,0 +1,54 @@
+{
+  "id": "gemini-3-flash-preview",
+  "name": "Gemini 3 Flash",
+  "provider": "gemini",
+  "cutoff_date": "2025-01",
+  "cutoff_label": "Jan 2025",
+  "cutoff_url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2032,
+  "early_10_median": 2027,
+  "late_90_median": 2055,
+  "min_year": 2031,
+  "max_year": 2032,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Accelerating progress in reasoning and scaling suggests high-level intellectual parity within the next decade, though significant challenges in reliability and open-ended judgment persist."
+    },
+    {
+      "trial": 2,
+      "median_year": 2031,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid progress in scaling, recursive improvement, and reasoning suggests human-level performance across digital domains will likely be achieved within the next decade."
+    },
+    {
+      "trial": 3,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2055,
+      "rationale": "Rapid scaling of transformer architectures and reasoning capabilities suggests transformative performance within a decade, despite significant challenges in complex, open-ended human judgment."
+    },
+    {
+      "trial": 4,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2055,
+      "rationale": "Accelerating progress in large-scale reasoning and coding suggests near-term achievement, though data limitations and high-level judgment complexity provide significant tail-end uncertainty."
+    },
+    {
+      "trial": 5,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2055,
+      "rationale": "Rapid scaling and algorithmic breakthroughs in reasoning suggest near-term achievement, though complex judgment and autonomous scientific discovery present significant remaining technical hurdles."
+    }
+  ]
+}

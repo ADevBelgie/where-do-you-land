@@ -1,0 +1,54 @@
+{
+  "id": "claude-opus-5",
+  "name": "Claude Opus 5",
+  "provider": "anthropic",
+  "cutoff_date": "2026-05",
+  "cutoff_label": "May 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2043,
+  "early_10_median": 2032,
+  "late_90_median": 2085,
+  "min_year": 2041,
+  "max_year": 2045,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2045,
+      "early_10_year": 2032,
+      "late_90_year": 2095,
+      "rationale": "Rapid LLM progress suggests soon, but reliable superhuman performance on messy open-ended judgment and long-horizon autonomy remains unsolved and historically slower than expected."
+    },
+    {
+      "trial": 2,
+      "median_year": 2041,
+      "early_10_year": 2031,
+      "late_90_year": 2085,
+      "rationale": "Rapid scaling and agentic progress suggest decades not centuries, but reliable superhuman performance on messy open-ended judgment likely lags benchmark wins considerably."
+    },
+    {
+      "trial": 3,
+      "median_year": 2042,
+      "early_10_year": 2030,
+      "late_90_year": 2085,
+      "rationale": "Rapid scaling and agentic progress suggest the 2030s-40s, but robust open-ended judgment and reliability exceeding all experts may prove stubbornly hard."
+    },
+    {
+      "trial": 4,
+      "median_year": 2043,
+      "early_10_year": 2032,
+      "late_90_year": 2085,
+      "rationale": "Rapid LLM progress suggests plausible arrival within two decades, but messy open-ended judgment, long-horizon agency, and reliability gaps have repeatedly proven harder than benchmarks imply."
+    },
+    {
+      "trial": 5,
+      "median_year": 2043,
+      "early_10_year": 2032,
+      "late_90_year": 2085,
+      "rationale": "Rapid scaling and agentic progress suggest decades, but reliable long-horizon judgment and full human-surpassing breadth likely face stubborn bottlenecks."
+    }
+  ]
+}

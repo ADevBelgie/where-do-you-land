@@ -1,0 +1,54 @@
+{
+  "id": "claude-haiku-5-5",
+  "name": "Claude Haiku 5.5",
+  "provider": "anthropic",
+  "cutoff_date": "2026-06",
+  "cutoff_label": "Jun 2026",
+  "cutoff_url": "https://platform.claude.com/docs/en/models/overview",
+  "queried_at": "2026-11-27",
+  "temperature": 0.7,
+  "n_runs": 5,
+  "median_year": 2033,
+  "early_10_median": 2027,
+  "late_90_median": 2055,
+  "min_year": 2032,
+  "max_year": 2034,
+  "provenance_tag": "Model-elicited",
+  "runs": [
+    {
+      "trial": 1,
+      "median_year": 2034,
+      "early_10_year": 2028,
+      "late_90_year": 2065,
+      "rationale": "Rapid recent progress in coding, reasoning, and agentic AI suggests a near-term crossing, but reliability across all open-ended human work and expert forecast spread push the tails wide."
+    },
+    {
+      "trial": 2,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Rapid recent capability gains and lab timelines point to the early 2030s, but reliably beating every expert across open-ended work requires unsolved reliability and agency advances, so the tail is wide."
+    },
+    {
+      "trial": 3,
+      "median_year": 2033,
+      "early_10_year": 2027,
+      "late_90_year": 2070,
+      "rationale": "Rapid recent progress in coding and reasoning suggests possibly early 2030s, but reliability gaps, open-ended judgment, and deployment lags leave wide uncertainty."
+    },
+    {
+      "trial": 4,
+      "median_year": 2032,
+      "early_10_year": 2027,
+      "late_90_year": 2050,
+      "rationale": "Recent lab timelines and forecasting platforms point to the late 2020s or early 2030s, but reliable superhuman performance across all computer-based work is a demanding bar with substantial uncertainty."
+    },
+    {
+      "trial": 5,
+      "median_year": 2033,
+      "early_10_year": 2028,
+      "late_90_year": 2055,
+      "rationale": "Rapid recent progress in coding, reasoning, and agentic tasks suggests near-term gains, but matching humans across all open-ended computer-based work likely needs reliability and judgment advances with wide uncertainty."
+    }
+  ]
+}
