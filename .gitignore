@@ -1,5 +1,8 @@
 node_modules
 dist
 .vite
+.env
+.env.local
+preview.log
 src/data/site-data.json
 public/data/

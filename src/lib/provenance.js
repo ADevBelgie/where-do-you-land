@@ -40,8 +40,10 @@ export const PROVIDERS = {
   anthropic: { id: 'anthropic', name: 'Anthropic', family: 'Claude', cssVar: 'var(--provider-anthropic)' },
   openai: { id: 'openai', name: 'OpenAI', family: 'GPT', cssVar: 'var(--provider-openai)' },
   xai: { id: 'xai', name: 'xAI', family: 'Grok', cssVar: 'var(--provider-xai)' },
-  deepseek: { id: 'deepseek', name: 'DeepSeek', family: 'DeepSeek', cssVar: 'var(--tag-market)' },
-  meta: { id: 'meta', name: 'Meta', family: 'Llama', cssVar: 'var(--tag-estimate)' },
+  deepseek: { id: 'deepseek', name: 'DeepSeek', family: 'DeepSeek', cssVar: 'var(--provider-deepseek)' },
+  meta: { id: 'meta', name: 'Meta', family: 'Llama', cssVar: 'var(--provider-meta)' },
+  qwen: { id: 'qwen', name: 'Qwen', family: 'Qwen', cssVar: 'var(--provider-qwen)' },
+  mistral: { id: 'mistral', name: 'Mistral', family: 'Mistral', cssVar: 'var(--provider-mistral)' },
 }
 
 export function providerName(id) {

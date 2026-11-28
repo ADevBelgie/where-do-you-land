@@ -26,7 +26,7 @@ function getEraBucket(madeDate) {
 const ERA_ORDER = [
   { id: 'late_2026', title: 'Made Late 2026 (Oct–Nov 2026)' },
   { id: 'earlier_2024_2026', title: 'Made Earlier (2024 – Sep 2026)' },
-  { id: 'models_nov26', title: 'AI Models Summary (21 Models · See Section 04)' },
+  { id: 'models_nov26', title: 'AI Models Summary (See Section 04)' },
 ]
 
 const GROUP_ORDER = ['author', 'frontier_insiders', 'collectives_markets', 'researchers', 'models']
@@ -378,7 +378,7 @@ export default function TimelineSpectrum({ people, models, userYear, userRange, 
                 style={{ fontSize: '0.76rem' }}
                 onClick={() => { tip.clear(); onJumpFile(act.item.id) }}
               >
-                {act.item.kind === 'model_summary' ? 'Explore all 21 models in Section 04 →' : 'Open source file →'}
+                {act.item.kind === 'model_summary' ? `Explore all ${models.length} models in Section 04 →` : 'Open source file →'}
               </button>
             </span>
           </Tooltip>

@@ -788,7 +788,7 @@ export default function ModelElicitation({ models, people = [], metadata, userYe
       <span className="section__num" aria-hidden="true">04</span>
       <h2 id="models-heading" className="section__title">AI model forecasts: cutoff distribution &amp; context shift</h2>
       <p className="section__lead">
-        {models.length} models across {providers.map(p => p.name).join(' and ')} (Jan 2025–Jun 2026 cutoffs), queried under two standardized conditions: blind cutoff-only, and given a balanced empirical summary of Nov 2026 breakthroughs and bottlenecks.
+        {models.length} models across {new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(providers.map(p => p.name))} (cutoffs spanning {models[0]?.cutoff_label}–{models[models.length - 1]?.cutoff_label}), queried under two standardized conditions: blind cutoff-only, and given a balanced empirical summary of Nov 2026 breakthroughs and bottlenecks.
       </p>
 
       <div className="model-summary-strip" aria-label="AI model cohort summary">
@@ -809,6 +809,31 @@ export default function ModelElicitation({ models, people = [], metadata, userYe
         </div>
       </div>
 
+      <div className="section-filter-bar" role="group" aria-label="Filter both charts by lab">
+        <span className="section-filter-bar__label">Filter both charts by lab:</span>
+        <div className="filter-pills">
+          <button
+            type="button"
+            className={`filter-pill${labFilter === 'all' ? ' is-active' : ''}`}
+            aria-pressed={labFilter === 'all'}
+            onClick={() => { tipA.clear(); tipB.clear(); setLabFilter('all') }}
+          >
+            All ({models.length})
+          </button>
+          {providers.map(p => (
+            <button
+              key={p.id}
+              type="button"
+              className={`filter-pill${labFilter === p.id ? ' is-active' : ''}`}
+              aria-pressed={labFilter === p.id}
+              onClick={() => { tipA.clear(); tipB.clear(); setLabFilter(p.id) }}
+            >
+              {p.name} ({p.count})
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Graph 4A */}
       <Figure
         id="model-cutoff-dist"
@@ -825,27 +850,6 @@ export default function ModelElicitation({ models, people = [], metadata, userYe
                 { value: 'horizon', label: 'Years After Cutoff' },
               ]}
             />
-            <div className="filter-pills" role="group" aria-label="Filter by lab">
-              <button
-                type="button"
-                className={`filter-pill${labFilter === 'all' ? ' is-active' : ''}`}
-                aria-pressed={labFilter === 'all'}
-                onClick={() => { tipA.clear(); setLabFilter('all') }}
-              >
-                All ({models.length})
-              </button>
-              {providers.map(p => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className={`filter-pill${labFilter === p.id ? ' is-active' : ''}`}
-                  aria-pressed={labFilter === p.id}
-                  onClick={() => { tipA.clear(); setLabFilter(p.id) }}
-                >
-                  {p.name} ({p.count})
-                </button>
-              ))}
-            </div>
             <button
               type="button"
               className={`filter-pill${showWhiskers ? ' is-active' : ''}`}
@@ -882,22 +886,34 @@ export default function ModelElicitation({ models, people = [], metadata, userYe
           title="B. How much do models move when briefed on late-2026 evidence?"
           subtitle="Hollow marks show blind cutoff-only medians; filled marks show medians after reading a balanced Nov 2026 empirical briefing (advances + bottlenecks, zero human timeline predictions)."
           controls={
-            <Segmented
-              label="Context shift chart layout"
-              value={shiftView}
-              onChange={v => { tipB.clear(); setShiftView(v) }}
-              options={[
-                { value: 'cutoff', label: 'By Cutoff Date' },
-                { value: 'sorted', label: 'Sorted by Shift' },
-              ]}
-            />
+            <>
+              <Segmented
+                label="Context shift chart layout"
+                value={shiftView}
+                onChange={v => { tipB.clear(); setShiftView(v) }}
+                options={[
+                  { value: 'cutoff', label: 'By Cutoff Date' },
+                  { value: 'sorted', label: 'Sorted by Shift' },
+                ]}
+              />
+              {labFilter !== 'all' && (
+                <button
+                  type="button"
+                  className="filter-pill is-active"
+                  onClick={() => { tipA.clear(); tipB.clear(); setLabFilter('all') }}
+                >
+                  Showing {providerName(labFilter)} only ×
+                </button>
+              )}
+            </>
           }
           legend={
             <>
               <LegendItem color={C.ink2} hollow label="Blind (cutoff-only)" />
               <LegendItem color={C.ink2} label="With Nov 2026 briefing" />
-              <LegendItem color={C.anthropic} shape="arrow" label="Anthropic" />
-              <LegendItem color={C.google} shape="arrow" label="Google" />
+              {providers.map(p => (
+                <LegendItem key={p.id} color={providerColor(p.id)} shape="arrow" label={p.name} />
+              ))}
               <LegendItem color={C.model} shape="square" label={`Briefed IQR (${fmtNum(kpis.briefedQ25)}–${fmtNum(kpis.briefedQ75)})`} />
               <LegendItem color={C.ink3} shape="line" dashed label={`Humans (${fmtNum(humanMedian)})`} />
               {!skipped && <LegendItem color={C.accent} shape="line" dashed label={`You (${formatTimelineValue(userYear)})`} />}
