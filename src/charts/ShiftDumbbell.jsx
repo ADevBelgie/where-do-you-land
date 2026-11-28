@@ -1,7 +1,19 @@
 import { useId, useMemo } from 'react'
 import { scaleLinear } from 'd3-scale'
 import { C, Figure, LegendItem, Tooltip, svgSize, usePinnableTip } from './kit.jsx'
-import { formatTimelineValue } from '../lib/dates.js'
+import { formatCompactYear, formatTimelineValue } from '../lib/dates.js'
+
+function formatShiftYear(year, approx = false) {
+  const prefix = approx ? '~' : ''
+  if (year >= 2055) return `${prefix}2055+`
+  if (year >= 2050) return `${prefix}2050+`
+  if (Math.abs(year - Math.round(year)) < 0.12) return `${prefix}${Math.round(year)}`
+  return `${prefix}${formatCompactYear(year)}`
+}
+
+function shortYear(madeDate) {
+  return madeDate ? madeDate.slice(0, 4) : ''
+}
 
 export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile }) {
   const tip = usePinnableTip({ focusOnKeyPin: true })
@@ -16,6 +28,8 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
       }))
       .sort((a, b) => a.delta - b.delta || a.current.year - b.current.year)
   }, [people])
+
+  const hasMovedLater = rows.some(r => r.delta > 0.5)
 
   const renderChart = width => {
     const w = Math.max(300, width)
@@ -58,7 +72,6 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
           </text>
         )
       }
-      // Near chart boundary: place cleanly above the dot, clamped inside [x0, x1]
       const anchor = nearRightEdge ? 'end' : 'start'
       const tx = nearRightEdge ? Math.min(x1 - 2, px + 4) : Math.max(x0 + 2, px - 4)
       return (
@@ -133,12 +146,16 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
             const lineCol = movedEarlier ? C.accent : movedLater ? C.vendor : C.ink3
             const isActive = tip.active === r.id
 
+            const preLabel = formatShiftYear(r.pre2020.year, Boolean(r.pre2020.approx))
+            const curLabel = formatShiftYear(r.current.year, false)
+            const steadySpan = `${preLabel} (${shortYear(r.pre2020.made_date)}→${shortYear(r.current.made_date)})`
+
             return (
               <g
                 key={r.id}
                 {...tip.bind(r.id, { r, cx: xCur, cy }, { label: `Shift details: ${r.name}` })}
                 style={{ cursor: 'pointer' }}
-                aria-label={`${r.name}: ${r.pre2020.made_label} (${r.pre2020.window}) to ${r.current.made_label} (${r.current.window}), ${shiftText}`}
+                aria-label={`${r.name}: ${preLabel} (${r.pre2020.made_label}) to ${curLabel} (${r.current.made_label}), ${shiftText}`}
               >
                 <rect
                   x={0}
@@ -180,20 +197,20 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
                 {!stacked && (
                   absYrs < 0.5 ? (
                     <text
-                      x={x1 - xCur < 75 ? xCur - 10 : xCur + 10}
+                      x={x1 - xCur < 115 ? xCur - 10 : xCur + 10}
                       y={cy + 3.5}
                       fontSize={10}
                       fontWeight={500}
                       fill={C.ink3}
-                      textAnchor={x1 - xCur < 75 ? 'end' : 'start'}
+                      textAnchor={x1 - xCur < 115 ? 'end' : 'start'}
                       fontFamily="var(--font-mono)"
                     >
-                      {r.pre2020.made_label} → {r.current.made_label}
+                      {steadySpan}
                     </text>
                   ) : (
                     <>
-                      {placeEndpointLabel(xPre, xCur, r.pre2020.made_label, C.ink3, 500, cy)}
-                      {placeEndpointLabel(xCur, xPre, r.current.made_label, lineCol, 600, cy)}
+                      {placeEndpointLabel(xPre, xCur, preLabel, C.ink3, 500, cy)}
+                      {placeEndpointLabel(xCur, xPre, curLabel, lineCol, 600, cy)}
                     </>
                   )
                 )}
@@ -238,18 +255,18 @@ export default function ShiftDumbbell({ people, userYear, skipped, onJumpFile })
       <span className="section__num" aria-hidden="true">03</span>
       <h2 id="shifts-heading" className="section__title">How much predictions moved from pre-2020 to 2026</h2>
       <p className="section__lead">
-        Pre-2020 baselines vs. 2024–2026 revisions across {rows.length} forecasters—several pulled timelines in by ~20 years, while others barely moved.
+        Verified pre-2020 baselines vs. 2024–2026 revisions across {rows.length} forecasters—several pulled timelines in by ~17–23 years, while others held steady.
       </p>
 
       <Figure
         id="shift-dumbbell"
         title="Pre-2020 baseline vs. current 2024–2026 forecast"
-        subtitle="Sorted by magnitude of shift. Qualitative phrases like 'many decades away' or '30–50+ years' use conservative midpoints noted in each person's source file."
+        subtitle="Sorted by magnitude of shift. Labels show predicted years; ~ marks conservative midpoints for qualitative pre-2020 phrases. Click any row for full quotes and publication dates."
         legend={
           <>
-            <LegendItem color={C.ink2} hollow label="Pre-2020 baseline" />
+            <LegendItem color={C.ink2} hollow label="Pre-2020 predicted year" />
             <LegendItem color={C.accent} label="Moved earlier (2024–2026)" />
-            <LegendItem color={C.vendor} label="Moved later" />
+            {hasMovedLater && <LegendItem color={C.vendor} label="Moved later" />}
             <LegendItem color={C.ink3} label="Held steady" />
             {!skipped && <LegendItem color={C.accent} shape="line" dashed label="Your prediction" />}
           </>

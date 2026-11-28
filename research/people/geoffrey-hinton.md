@@ -16,6 +16,7 @@ current:
   source_url: "https://www.theguardian.com/technology/2024/dec/27/godfather-of-ai-raises-odds-of-the-technology-wiping-out-humanity-over-next-30-years"
 pre2020:
   year: 2055
+  approx: true
   year_note: "Midpoint of '30 to 50 years or even longer' prior to 2023"
   window: "30–50+ years away (2050s+)"
   made_date: "2019-01-01"

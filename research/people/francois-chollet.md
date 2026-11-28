@@ -14,15 +14,6 @@ current:
   quote: "Shortened timeline toward ~2030 after models showed unexpected skill-transfer gains."
   source_title: "ARC Prize 2026 & ARC-AGI-3 updates"
   source_url: "https://arcprize.org/blog/astra"
-pre2020:
-  year: 2035
-  year_note: "Late-2010s 10+ year / multi-decade skepticism requiring non-scaling breakthroughs"
-  window: "10+ years / architectural shift required"
-  made_date: "2019-11-05"
-  made_label: "Nov 2019"
-  quote: "Skill-acquisition efficiency, not memorized static benchmarks, requires foundational breakthroughs beyond deep learning."
-  source_title: "On the Measure of Intelligence (arXiv:1911.01547)"
-  source_url: "https://arxiv.org/abs/1911.01547"
 ---
 
 ## Prediction History & Sources

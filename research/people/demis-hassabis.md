@@ -16,6 +16,7 @@ current:
   source_url: "https://in.mashable.com/tech/115224/demis-hassabis-says-were-just-2-3-years-away-from-agi-heres-what-that-means"
 pre2020:
   year: 2046
+  approx: true
   year_note: "Conservative 30-year midpoint from Aug 2016 for 'many decades away'"
   window: "Many decades away (2040s+)"
   made_date: "2016-08-01"

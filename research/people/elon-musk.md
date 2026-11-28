@@ -14,15 +14,6 @@ current:
   quote: "Unequivocal super intelligence has arrived. Welcome to the Singularity."
   source_title: "Nov 2026 TomorrowX & Singularity declaration coverage"
   source_url: "https://www.businessinsider.com/elon-musk-data-center-workers-baristas-stocking-shelves-2026-11"
-pre2020:
-  year: 2022
-  year_note: "Midpoint of Nov 2014 '5 to 10 years at most' (2019–2024)"
-  window: "2019–2024 (5–10 yrs from 2014)"
-  made_date: "2014-11-17"
-  made_label: "Nov 2014"
-  quote: "The risk of something seriously dangerous happening is in the five year timeframe. 10 years at most."
-  source_title: "Edge.org comment (Nov 2014, via Business Insider)"
-  source_url: "https://www.businessinsider.com/elon-musk-killer-robots-will-be-here-within-five-years-2014-11"
 ---
 
 ## Prediction History & Sources

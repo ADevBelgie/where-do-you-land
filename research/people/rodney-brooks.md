@@ -16,8 +16,9 @@ current:
   source_url: "https://rodneybrooks.com/predictions-scorecard-2025-january-01/"
 pre2020:
   year: 2050
-  year_note: "Explicitly argued in Oct 2017 that human-level AI & general robotics are 2050+ / decades away"
-  window: "2050+ (decades away)"
+  approx: true
+  year_note: "Axis cap for 2017–2019 statements placing general human-level AI & robotics decades/centuries away (2200/2300+)"
+  window: "2050+ (decades away; cited 2200/2300)"
   made_date: "2017-10-06"
   made_label: "Oct 2017"
   quote: "Mistaking performance for competence and imagining the world is already digital distort AI timelines by decades."

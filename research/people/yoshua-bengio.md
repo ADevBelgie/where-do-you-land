@@ -16,6 +16,7 @@ current:
   source_url: "https://www.lesswrong.com/posts/zDS9c48nkBvqRwtrX/when-do-experts-think-human-level-ai-will-be-created"
 pre2020:
   year: 2055
+  approx: true
   year_note: "Conservative multi-decade midpoint for 'decades to centuries away'"
   window: "Decades to centuries away (2050s+)"
   made_date: "2018-01-01"
